@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VORTEX MEN | فوركس للأناقة الرجالية بجميع المقاسات</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0f172a',
+                            gold: '#d97706',
+                            emerald: '#059669'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0284c7;
+        }
+
+        /* Hide scrollbar for category pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Adaptive Glassmorphic UI (Light Primary, Dark Secondary) */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 4px 20px -5px rgba(15, 23, 42, 0.06);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: none;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(2, 132, 199, 0.5);
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px -10px rgba(2, 132, 199, 0.22);
+        }
+
+        /* Credit Card Flip Animation */
+        .credit-card {
+            perspective: 1000px;
+        }
+        .credit-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .credit-card.flipped .credit-card-inner {
+            transform: rotateY(180deg);
+        }
+        .credit-card-front, .credit-card-back {
+            backface-visibility: hidden;
+        }
+        .credit-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Toast animation */
+        @keyframes slideIn {
+            from { transform: translateY(100%) scale(0.9); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .toast-animate {
+            animation: slideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100 selection:bg-sky-500 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div id="announcement-bar" class="bg-gradient-to-r from-sky-800 via-indigo-900 to-slate-900 text-slate-100 text-xs sm:text-sm py-2 px-4 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="bg-amber-500 text-slate-950 font-bold px-2 py-0.5 rounded text-[10px] animate-pulse">خصومات الموسم</span>
+                <span>خصم يصل إلى <b>50%</b> على جميع مقاسات البلس سايز (+2XL) والموديلات الجديدة</span>
+            </div>
+            <div class="hidden md:flex items-center gap-6">
+                <span class="flex items-center gap-1.5"><i class="fa-solid me-1 fa-truck-fast text-sky-400"></i> شحن مجاني للطلبات فوق 250 ₪</span>
+                <span class="flex items-center gap-1.5"><i class="fa-solid me-1 fa-rotate-left text-emerald-400"></i> إرجاع مجاني خلال 14 يومًا</span>
+                <!-- Countdown Timer -->
+                <div class="flex items-center gap-1 font-mono bg-slate-950/60 px-2.5 py-1 rounded-md text-amber-400 border border-amber-500/20">
+                    <i class="fa-regular fa-clock text-xs"></i>
+                    <span id="timer-hours">08</span>:<span id="timer-minutes">42</span>:<span id="timer-seconds">19</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Sticky Header -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-slate-200 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <button id="mobile-menu-btn" onclick="toggleMobileNav()" class="lg:hidden text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-white text-2xl p-2">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <a href="#" onclick="resetFilters()" class="flex items-center gap-2.5 group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform">
+                            V
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-black text-2xl tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-sky-700 to-sky-500 dark:from-white dark:via-slate-100 dark:to-sky-400">VORTEX</span>
+                            <span class="text-[9px] text-sky-600 dark:text-sky-400 tracking-widest font-bold -mt-1">MEN's FASHION</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-4 xl:gap-5 font-semibold text-xs xl:text-sm">
+                    <a href="#shop-section" onclick="filterByCategory('all')" class="text-sky-600 dark:text-sky-400 font-bold hover:text-sky-500 transition-colors">الكل</a>
+                    <a href="#shop-section" onclick="filterByCategory('casual')" class="text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-white transition-colors">الكاجوال</a>
+                    <a href="#shop-section" onclick="filterByCategory('pants')" class="text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-white transition-colors">البناطيل</a>
+                    <a href="#shop-section" onclick="filterByCategory('tops')" class="text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-white transition-colors">البلايز</a>
+                    <a href="#shop-section" onclick="filterByCategory('jackets')" class="text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-white transition-colors">الجاكيتات والبالطوهات</a>
+                    <a href="#shop-section" onclick="filterByCategory('suits')" class="text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-white transition-colors">البدلات الرسمية</a>
+                    <a href="#shop-section" onclick="filterByCategory('shoes')" class="text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-white transition-colors">الأحذية</a>
+                    <a href="#shop-section" onclick="filterByCategory('winter_acc')" class="text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-white transition-colors">طواقي ولفحات وكفافات</a>
+                </nav>
+
+                <!-- Action Icons & Search -->
+                <div class="flex items-center gap-2 sm:gap-3.5">
+                    
+                    <!-- Search Bar -->
+                    <div class="relative hidden md:block w-48 xl:w-60">
+                        <input type="text" id="search-input" onkeyup="handleSearch()" placeholder="بحث عن موديل، مقاس..." class="w-full bg-slate-100 dark:bg-slate-900/90 text-sm border border-slate-300 dark:border-slate-700/80 rounded-full py-2 pr-10 pl-4 focus:outline-none focus:border-sky-500 text-slate-800 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 transition-all">
+                        <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-slate-400 text-sm"></i>
+                    </div>
+
+                    <!-- Theme Toggle Button (Light Primary / Dark Secondary) -->
+                    <button id="theme-toggle-btn" onclick="toggleTheme()" class="p-2.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 border border-slate-200 dark:border-slate-700 transition-all flex items-center gap-1.5" title="تبديل المظهر (فاتح / داكن)">
+                        <i id="theme-icon" class="fa-solid fa-moon text-base"></i>
+                        <span id="theme-label" class="hidden xl:inline text-xs font-bold">داكن</span>
+                    </button>
+
+                    <!-- Size Guide Button -->
+                    <button onclick="toggleModal('size-guide-modal')" class="p-2.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 border border-slate-200 dark:border-slate-700 transition-colors relative" title="دليل المقاسات Smart Fit">
+                        <i class="fa-solid fa-ruler-horizontal text-base"></i>
+                    </button>
+
+                    <!-- Wishlist Icon -->
+                    <button onclick="showWishlistToast()" class="p-2.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-rose-500 dark:hover:text-rose-400 border border-slate-200 dark:border-slate-700 transition-colors relative" title="المفضلة">
+                        <i class="fa-regular fa-heart text-base"></i>
+                        <span id="wishlist-count" class="absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Shopping Cart Icon -->
+                    <button onclick="toggleCartDrawer(true)" class="p-2.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 dark:bg-sky-600/20 dark:hover:bg-sky-600/30 text-sky-600 dark:text-sky-400 border border-sky-500/30 transition-colors relative group" title="عربة التسوق">
+                        <i class="fa-solid fa-bag-shopping text-base group-hover:scale-110 transition-transform"></i>
+                        <span id="cart-count" class="absolute -top-1.5 -right-1.5 bg-gradient-to-r from-sky-500 to-blue-600 text-white text-xs font-black w-5 h-5 rounded-full flex items-center justify-center shadow-md">0</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Drawer -->
+            <div id="mobile-nav" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                <div class="relative">
+                    <input type="text" onkeyup="document.getElementById('search-input').value = this.value; handleSearch();" placeholder="بحث عن موديل، مقاس..." class="w-full bg-slate-100 dark:bg-slate-900 text-sm border border-slate-300 dark:border-slate-700 rounded-xl py-2 pr-10 pl-4 focus:outline-none focus:border-sky-500 text-slate-800 dark:text-slate-200">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-slate-400 text-sm"></i>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-bold">
+                    <a href="#shop-section" onclick="filterByCategory('all'); toggleMobileNav();" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sky-600 dark:text-sky-400">جميع الأقسام</a>
+                    <a href="#shop-section" onclick="filterByCategory('casual'); toggleMobileNav();" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800">قسم الكاجوال</a>
+                    <a href="#shop-section" onclick="filterByCategory('pants'); toggleMobileNav();" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800">قسم البناطيل</a>
+                    <a href="#shop-section" onclick="filterByCategory('tops'); toggleMobileNav();" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800">قسم البلايز</a>
+                    <a href="#shop-section" onclick="filterByCategory('jackets'); toggleMobileNav();" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800">الجاكيتات والبالطوهات</a>
+                    <a href="#shop-section" onclick="filterByCategory('suits'); toggleMobileNav();" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800">البدلات الرسمية</a>
+                    <a href="#shop-section" onclick="filterByCategory('shoes'); toggleMobileNav();" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800">قسم الأحذية</a>
+                    <a href="#shop-section" onclick="filterByCategory('winter_acc'); toggleMobileNav();" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800">طواقي ولفحات وكفافات</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-8 pb-12 lg:py-16">
+        <div class="absolute inset-0 bg-gradient-to-r from-sky-100/70 via-transparent to-indigo-100/50 dark:from-sky-950/40 dark:via-transparent dark:to-indigo-950/30 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-700 dark:text-sky-400 text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-sparkles"></i> تشكيلة الشتاء والصيف الجديدة 2026
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight text-slate-900 dark:text-white">
+                        مقاسك المثالي <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-600 via-indigo-600 to-amber-500 dark:from-sky-400 dark:via-indigo-300 dark:to-amber-400">بدون أن تساوم</span> على الأناقة.
+                    </h1>
+                    
+                    <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        نغطي جميع القياسات من <b>S حتى 4XL</b>. أحدث الموديلات العالمية من البدلات، الكاجوال، المعاطف، والأحذية بأقمشة فاخرة وخبرة تفصيل مخصصة لكل أجسام الرجال.
+                    </p>
+
+                    <!-- Quick Size Badges -->
+                    <div class="pt-2">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-3 font-bold">اختر مقاسك المباشر لتصفح العروض:</p>
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-2" id="hero-size-pills">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Call To Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#shop-section" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-bold text-base shadow-lg shadow-sky-500/25 transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                            <span>تسوق المجموعة كاملة</span>
+                            <i class="fa-solid fa-arrow-left text-sm"></i>
+                        </a>
+                        <a href="#shop-section" onclick="filterByCategory('suits')" class="px-6 py-3.5 rounded-xl glass-panel hover:bg-slate-100 dark:hover:bg-slate-800 text-sky-700 dark:text-sky-400 border border-sky-500/40 font-bold text-base transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-user-tie"></i>
+                            <span>تصفح البدلات الرسمية</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Interactive Visual -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700/60 shadow-2xl shadow-slate-300/60 dark:shadow-sky-950">
+                            <img src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=800&q=80" alt="ملابس رجالية فاخرة" class="w-full h-[420px] object-cover object-top hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+                            
+                            <!-- Floating Tag Badge -->
+                            <div class="absolute bottom-6 right-6 left-6 bg-slate-900/85 backdrop-blur-md p-4 rounded-2xl flex items-center justify-between border border-white/15">
+                                <div>
+                                    <span class="text-xs text-sky-400 font-bold block">الأكثر مبيعاً هذا الأسبوع</span>
+                                    <h4 class="text-white font-bold text-sm">بدلة إليت سوبريم - جميع القياسات</h4>
+                                    <p class="text-xs text-slate-300">متوفر من S إلى 4XL</p>
+                                </div>
+                                <div class="text-left">
+                                    <span class="text-amber-400 font-black text-lg block font-mono">480 ₪</span>
+                                    <span class="text-slate-400 line-through text-xs font-mono">650 ₪</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Category Bar -->
+    <section class="py-5 border-y border-slate-200 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between overflow-x-auto no-scrollbar gap-3 py-1" id="category-pills-container">
+                <!-- Javascript will populate category pills -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Shop Section -->
+    <main id="shop-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow">
+        
+        <!-- Shop Section Header -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+                    <span>تشكيلة الأزياء والأحذية الرجالية</span>
+                    <span id="product-count-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 dark:bg-slate-800 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-slate-700">70 موديل</span>
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm mt-1">تصفح أحدث الموديلات المتوفرة بجميع الخامات والمقاسات من S إلى 4XL بالشيكل (₪)</p>
+            </div>
+
+            <!-- Sort and View controls -->
+            <div class="flex items-center gap-3">
+                <label for="sort-select" class="text-xs text-slate-600 dark:text-slate-400 font-semibold whitespace-nowrap">ترتيب حسب:</label>
+                <select id="sort-select" onchange="applyFilters()" class="bg-white dark:bg-slate-900 text-sm text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-500 cursor-pointer">
+                    <option value="popular">الأكثر شعبية</option>
+                    <option value="price-low">السعر: من الأقل للأعلى</option>
+                    <option value="price-high">السعر: من الأعلى للأقل</option>
+                    <option value="rating">أعلى تقييم</option>
+                </select>
+                
+                <button onclick="resetFilters()" class="px-3 py-2 text-xs bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl border border-slate-300 dark:border-slate-700 transition-colors flex items-center gap-1.5" title="إعادة ضبط">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span class="hidden sm:inline">إلغاء الفلاتر</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            
+            <!-- Sidebar Filters -->
+            <aside class="lg:col-span-1 space-y-6">
+                <div class="glass-panel p-6 rounded-2xl space-y-6 sticky top-24">
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+                        <h3 class="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-sky-600 dark:text-sky-400"></i>
+                            <span>خيارات التصفية</span>
+                        </h3>
+                        <span class="text-xs text-sky-600 dark:text-sky-400 font-bold cursor-pointer hover:underline" onclick="resetFilters()">مسح الكل</span>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-3">القسم / التخصص</h4>
+                        <div class="space-y-1.5 text-sm" id="category-filter-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Size Filter Matrix -->
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-3 flex justify-between items-center">
+                            <span>المقاس المتاح</span>
+                            <span class="text-[10px] text-amber-600 dark:text-amber-400 font-bold">ملابس + أحذية</span>
+                        </h4>
+                        <div class="grid grid-cols-4 gap-1.5" id="size-filter-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Price Filter Slider -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">السعر الأقصى</h4>
+                            <span id="price-range-value" class="text-sm font-black font-mono text-sky-600 dark:text-sky-400">1000 ₪</span>
+                        </div>
+                        <input type="range" id="price-slider" min="50" max="1000" step="25" value="1000" oninput="updatePriceSlider(this.value)" class="w-full accent-sky-600 bg-slate-200 dark:bg-slate-800 h-2 rounded-lg cursor-pointer">
+                        <div class="flex justify-between text-[11px] text-slate-500 mt-1 font-mono">
+                            <span>50 ₪</span>
+                            <span>1000 ₪</span>
+                        </div>
+                    </div>
+
+                    <!-- Color Filter -->
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-3">اللون</h4>
+                        <div class="flex flex-wrap items-center gap-2" id="color-filter-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                </div>
+            </aside>
+
+            <!-- Product Grid -->
+            <section class="lg:col-span-3">
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Products will be generated dynamically here -->
+                </div>
+
+                <!-- Empty State Placeholder -->
+                <div id="empty-state" class="hidden text-center py-16 glass-panel rounded-3xl my-4">
+                    <i class="fa-solid fa-shirt text-5xl text-slate-400 dark:text-slate-600 mb-4"></i>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">لم نجد خيارات تطابق بحثك</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">جرب تغيير المقاس أو القسم أو خيارات التصفية للحصول على نتائج أفضل</p>
+                    <button onclick="resetFilters()" class="px-6 py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm rounded-xl transition-colors">
+                        إعادة عرض كل الموديلات
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Trust Features Section -->
+    <section class="bg-white dark:bg-slate-900/80 border-t border-slate-200 dark:border-slate-800 py-10 my-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800/60">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-600 dark:text-sky-400 text-xl">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 dark:text-white text-sm">دفع آمن بالشيكل (₪)</h4>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs mt-1">فيزا، ماستركارد، Apple Pay، أو عند الاستلام</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800/60">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 text-xl">
+                        <i class="fa-solid fa-tape"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 dark:text-white text-sm">قياسات مضمونة ودقيقة</h4>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs mt-1">جداول مقاسات من S حتى 4XL</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800/60">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 text-xl">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 dark:text-white text-sm">توصيل سريع لكافة المناطق</h4>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs mt-1">مجاني للطلبات فوق 250 ₪</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800/60">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 text-xl">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 dark:text-white text-sm">استبدال سهل بالمقاس</h4>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs mt-1">خدمة استبدال فورية عند باب المنزل</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Drawer -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300" onclick="toggleCartDrawer(false)"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 bottom-0 left-0 w-full max-w-md bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between shadow-2xl">
+        
+        <!-- Cart Header -->
+        <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-950/50">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-bag-shopping text-sky-600 dark:text-sky-400 text-xl"></i>
+                <h3 class="font-bold text-lg text-slate-900 dark:text-white">عربة التسوق</h3>
+                <span id="drawer-cart-badge" class="bg-sky-500/15 text-sky-700 dark:text-sky-400 font-bold text-xs px-2 py-0.5 rounded-full border border-sky-500/30">0 عناصر</span>
+            </div>
+            <button onclick="toggleCartDrawer(false)" class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white text-xl p-1">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Free Shipping Progress Bar -->
+        <div class="px-6 py-3 bg-slate-100/70 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800/60">
+            <div class="flex justify-between text-xs mb-1.5">
+                <span id="shipping-progress-text" class="text-slate-700 dark:text-slate-300">أضف <b class="text-amber-600 dark:text-amber-400">250 ₪</b> للحصول على شحن مجاني!</span>
+                <span id="shipping-percent" class="font-mono text-sky-600 dark:text-sky-400 font-bold">0%</span>
+            </div>
+            <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
+                <div id="shipping-progress-bar" class="bg-gradient-to-r from-sky-500 to-emerald-500 h-full w-0 transition-all duration-500"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="flex-grow p-6 overflow-y-auto space-y-4">
+            <!-- Populated via JS -->
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/80 space-y-4">
+            
+            <!-- Promo Code Input -->
+            <div class="flex gap-2">
+                <input type="text" id="promo-code-input" placeholder="كود الخصم (جرّب VORTEX10)" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white rounded-xl px-3 py-2.5 flex-grow uppercase placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-sky-500">
+                <button onclick="applyPromoCode()" class="bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-sky-700 dark:text-sky-400 font-bold text-xs px-4 rounded-xl border border-slate-300 dark:border-slate-700 transition-colors">تطبيق</button>
+            </div>
+
+            <!-- Price Breakdown -->
+            <div class="space-y-2 text-sm pt-2">
+                <div class="flex justify-between text-slate-600 dark:text-slate-400">
+                    <span>المجموع الفرعي:</span>
+                    <span id="cart-subtotal" class="font-mono font-semibold text-slate-800 dark:text-slate-200">0.00 ₪</span>
+                </div>
+                <div id="discount-row" class="flex justify-between text-emerald-600 dark:text-emerald-400 text-xs hidden">
+                    <span>خصم الكوبون (10%):</span>
+                    <span id="cart-discount" class="font-mono font-bold">-0.00 ₪</span>
+                </div>
+                <div class="flex justify-between text-slate-600 dark:text-slate-400 text-xs">
+                    <span>الشحن:</span>
+                    <span id="cart-shipping-cost" class="font-mono text-slate-800 dark:text-slate-200">25.00 ₪</span>
+                </div>
+                <div class="flex justify-between text-slate-900 dark:text-white font-black text-lg pt-2 border-t border-slate-200 dark:border-slate-800">
+                    <span>الإجمالي النهائي:</span>
+                    <span id="cart-total" class="font-mono text-sky-600 dark:text-sky-400">0.00 ₪</span>
+                </div>
+            </div>
+
+            <!-- Checkout Button -->
+            <button onclick="openCheckoutModal()" id="checkout-btn" class="w-full py-4 rounded-xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white font-black text-base shadow-lg shadow-sky-500/25 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-lock text-sm"></i>
+                <span>متابعة الشراء والدفع بالشيكل (₪)</span>
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-3xl border border-slate-200 dark:border-slate-700/80 p-6 sm:p-8 my-8 relative shadow-2xl">
+            
+            <button onclick="toggleModal('checkout-modal')" class="absolute top-6 left-6 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200 dark:border-slate-800">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg border border-emerald-500/30">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-black text-slate-900 dark:text-white">إتمام الطلب والدفع الإلكتروني الآمن</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">الدفع بعملة الشيكل الإسرائيلي الجديد (₪) - مشفر SSL 256-bit</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                
+                <!-- Credit Card Interactive Preview & Form -->
+                <div class="md:col-span-7 space-y-5">
+                    
+                    <!-- Virtual Interactive Credit Card Widget -->
+                    <div class="credit-card w-full h-48 rounded-2xl relative shadow-xl cursor-pointer" id="visual-card">
+                        <div class="credit-card-inner w-full h-full relative rounded-2xl bg-gradient-to-tr from-slate-950 via-slate-900 to-sky-900 p-6 text-white border border-slate-700/80 shadow-inner flex flex-col justify-between overflow-hidden">
+                            <div class="absolute -right-10 -top-10 w-40 h-40 bg-sky-500/10 rounded-full blur-2xl"></div>
+                            
+                            <!-- Front side -->
+                            <div class="credit-card-front w-full h-full flex flex-col justify-between absolute inset-0 p-6">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-10 h-7 bg-amber-400/80 rounded-md border border-amber-300 flex items-center justify-center">
+                                            <div class="w-6 h-4 border border-slate-800/40 rounded"></div>
+                                        </div>
+                                        <i class="fa-solid fa-wifi text-slate-400 text-sm rotate-90"></i>
+                                    </div>
+                                    <span id="card-type-icon" class="text-2xl font-black italic tracking-widest text-sky-400">VISA</span>
+                                </div>
+
+                                <div>
+                                    <span class="text-xs text-slate-400 font-mono block mb-1">رقم البطاقة</span>
+                                    <p id="card-display-number" class="text-lg sm:text-xl font-mono font-bold tracking-widest text-white">•••• •••• •••• ••••</p>
+                                </div>
+
+                                <div class="flex justify-between items-end">
+                                    <div>
+                                        <span class="text-[10px] text-slate-400 block uppercase">اسم حامل البطاقة</span>
+                                        <p id="card-display-name" class="text-xs font-semibold tracking-wider uppercase text-slate-200">YOUR NAME HERE</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-[10px] text-slate-400 block uppercase">انتهاء الصلاحية</span>
+                                        <p id="card-display-expiry" class="text-xs font-mono font-bold text-slate-200">MM/YY</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Back side -->
+                            <div class="credit-card-back w-full h-full absolute inset-0 p-6 flex flex-col justify-between bg-slate-900">
+                                <div class="w-full h-10 bg-slate-950 -mx-6 mt-2"></div>
+                                <div class="bg-slate-800 p-2 text-left rounded">
+                                    <span class="text-[10px] text-slate-400 block">CVV</span>
+                                    <span id="card-display-cvv" class="font-mono text-sm font-bold text-amber-400">•••</span>
+                                </div>
+                                <span class="text-[9px] text-slate-500 text-center">بطاقة ائتمانية افتراضية آمنة ومشفرة</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Form Inputs -->
+                    <form id="payment-form" onsubmit="processPayment(event)" class="space-y-4 text-xs">
+                        
+                        <div>
+                            <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">اسم صاحب البطاقة (كما في البطاقة)</label>
+                            <input type="text" id="card-name" required placeholder="AHMAD MAHMOUD" oninput="updateCardPreview()" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-sky-500 uppercase">
+                        </div>
+
+                        <div>
+                            <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">رقم البطاقة الائتمانية</label>
+                            <div class="relative">
+                                <input type="text" id="card-number" maxlength="19" required placeholder="4580 1234 5678 9010" oninput="formatCardNumber(this); updateCardPreview();" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-sky-500">
+                                <div class="absolute left-3 top-2.5 flex items-center gap-1 text-slate-400 text-base">
+                                    <i class="fa-brands fa-cc-visa"></i>
+                                    <i class="fa-brands fa-cc-mastercard"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">تاريخ الانتهاء</label>
+                                <input type="text" id="card-expiry" maxlength="5" required placeholder="12/28" oninput="formatExpiry(this); updateCardPreview();" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-sky-500">
+                            </div>
+                            <div>
+                                <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">رمز الأمان (CVV)</label>
+                                <input type="text" id="card-cvv" maxlength="4" required placeholder="123" onfocus="flipCard(true)" onblur="flipCard(false)" oninput="updateCardPreview()" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-sky-500">
+                            </div>
+                        </div>
+
+                        <!-- Address fields -->
+                        <div class="pt-2">
+                            <label class="block text-slate-700 dark:text-slate-300 font-semibold mb-1">عنوان الشحن والتوصيل</label>
+                            <input type="text" id="shipping-address" required placeholder="المدينة، الحي، اسم الشارع، رقم المنزل" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-sky-500 mb-2">
+                            <input type="tel" id="shipping-phone" required placeholder="رقم الهاتف (05xxxxxxxx)" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-sky-500">
+                        </div>
+
+                        <button type="submit" id="pay-submit-btn" class="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-base shadow-lg shadow-emerald-500/20 transition-all mt-4 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span id="pay-btn-text">تأكيد ودفع المبلغ</span>
+                        </button>
+                    </form>
+
+                </div>
+
+                <!-- Order Summary Breakdown -->
+                <div class="md:col-span-5 bg-slate-50 dark:bg-slate-950/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-sm pb-3 border-b border-slate-200 dark:border-slate-800 mb-4">ملخص الطلب</h4>
+                        <div id="checkout-items-summary" class="space-y-3 max-h-56 overflow-y-auto text-xs pr-1">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2 text-xs">
+                        <div class="flex justify-between text-slate-600 dark:text-slate-400">
+                            <span>إجمالي المنتجات:</span>
+                            <span id="checkout-subtotal" class="font-mono text-slate-800 dark:text-slate-200">0.00 ₪</span>
+                        </div>
+                        <div id="checkout-discount-row" class="flex justify-between text-emerald-600 dark:text-emerald-400 hidden">
+                            <span>الخصم:</span>
+                            <span id="checkout-discount" class="font-mono">-0.00 ₪</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600 dark:text-slate-400">
+                            <span>الشحن والتوصيل:</span>
+                            <span id="checkout-shipping" class="font-mono text-slate-800 dark:text-slate-200">25.00 ₪</span>
+                        </div>
+                        <div class="flex justify-between text-slate-900 dark:text-white font-black text-base pt-2 border-t border-slate-200 dark:border-slate-800">
+                            <span>المبلغ المطلوب:</span>
+                            <span id="checkout-final-total" class="font-mono text-emerald-600 dark:text-emerald-400">0.00 ₪</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div id="quick-view-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-4xl rounded-3xl border border-slate-200 dark:border-slate-700/80 p-6 sm:p-8 relative shadow-2xl my-8">
+            <button onclick="toggleModal('quick-view-modal')" class="absolute top-6 left-6 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white text-xl z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="quick-view-content" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Dynamically loaded via Javascript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Size Guide Modal -->
+    <div id="size-guide-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl border border-slate-200 dark:border-slate-700/80 p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="toggleModal('size-guide-modal')" class="absolute top-6 left-6 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200 dark:border-slate-800">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg border border-amber-500/30">
+                    <i class="fa-solid fa-ruler-combined"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-black text-slate-900 dark:text-white">دليل المقاسات الموحد (Smart Fit Matrix)</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">جدول المقاسات بالسنتميتر والدليل التقريبي للوزن والارتفاع</p>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs text-right border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 dark:bg-slate-800 text-sky-700 dark:text-sky-400 font-bold border-b border-slate-200 dark:border-slate-700">
+                            <th class="p-3">المقاس (Size)</th>
+                            <th class="p-3">محيط الصدر (سم)</th>
+                            <th class="p-3">محيط الخصر (سم)</th>
+                            <th class="p-3">الوزن التقريبي (كجم)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800/60 font-mono text-slate-700 dark:text-slate-300">
+                        <tr><td class="p-3 font-bold text-amber-600 dark:text-amber-400">S</td><td class="p-3">90 - 94</td><td class="p-3">75 - 79</td><td class="p-3">55 - 65 كجم</td></tr>
+                        <tr><td class="p-3 font-bold text-amber-600 dark:text-amber-400">M - L</td><td class="p-3">96 - 106</td><td class="p-3">81 - 91</td><td class="p-3">66 - 82 كجم</td></tr>
+                        <tr><td class="p-3 font-bold text-amber-600 dark:text-amber-400">XL - 2XL</td><td class="p-3">108 - 118</td><td class="p-3">93 - 105</td><td class="p-3">83 - 100 كجم</td></tr>
+                        <tr class="bg-sky-500/10 font-bold"><td class="p-3 text-sky-700 dark:text-sky-300">3XL - 4XL</td><td class="p-3">120 - 132</td><td class="p-3">107 - 120</td><td class="p-3">101 - 120 كجم</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-4 leading-relaxed bg-slate-100 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                <i class="fa-solid fa-circle-info text-sky-600 dark:text-sky-400 me-1"></i>
+                <b>ملاحظة الخبراء:</b> جميع موديلاتنا مصممة بقماش ذو مرونة عالية (Stretch Fabric) يضمن الراحة الكاملة وحرية الحركة بدون تضييق خاصة عند الأكتاف والخصر.
+            </p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 pt-12 pb-8 text-xs text-slate-600 dark:text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-sky-600 flex items-center justify-center text-white font-black">V</div>
+                        <span class="font-black text-xl text-slate-900 dark:text-white tracking-wider">VORTEX MEN</span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
+                        المتجر الأول المتخصص في تقديم أحدث صيحات الموضة والأزياء الرجالية الفاخرة لجميع القياسات من S وحتى 4XL والأحذية والإكسسوارات بعملة الشيكل (₪).
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-3">الأقسام الرئيسية</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#shop-section" onclick="filterByCategory('casual')" class="hover:text-sky-600 dark:hover:text-sky-400">قسم الكاجوال</a></li>
+                        <li><a href="#shop-section" onclick="filterByCategory('pants')" class="hover:text-sky-600 dark:hover:text-sky-400">قسم البناطيل</a></li>
+                        <li><a href="#shop-section" onclick="filterByCategory('tops')" class="hover:text-sky-600 dark:hover:text-sky-400">قسم البلايز</a></li>
+                        <li><a href="#shop-section" onclick="filterByCategory('jackets')" class="hover:text-sky-600 dark:hover:text-sky-400">الجاكيتات والبالطوهات</a></li>
+                        <li><a href="#shop-section" onclick="filterByCategory('suits')" class="hover:text-sky-600 dark:hover:text-sky-400">قسم البدلات الرسمية</a></li>
+                        <li><a href="#shop-section" onclick="filterByCategory('shoes')" class="hover:text-sky-600 dark:hover:text-sky-400">قسم الأحذية</a></li>
+                        <li><a href="#shop-section" onclick="filterByCategory('winter_acc')" class="hover:text-sky-600 dark:hover:text-sky-400">الطواقي واللفحات وكفافات الأيدي</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-3">خدمة العملاء</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="toggleModal('size-guide-modal')" class="hover:text-sky-600 dark:hover:text-sky-400">دليل القياسات الذكي</a></li>
+                        <li><a href="#" onclick="showToast('سياسة الاستبدال مجانية لمدة 14 يوماً من الاستلام', 'info')" class="hover:text-sky-600 dark:hover:text-sky-400">سياسة الاستبدال والاسترجاع</a></li>
+                        <li><a href="#" onclick="showToast('أدخل رقم الشحنة في رسالة SMS لتتبع طلبك', 'info')" class="hover:text-sky-600 dark:hover:text-sky-400">تتبع شحنتك</a></li>
+                        <li><a href="#" onclick="toggleTheme()" class="hover:text-sky-600 dark:hover:text-sky-400">تبديل مظهر الموقع (فاتح / داكن)</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-3">وسائل الدفع المقبولة (بالشيكل ₪)</h4>
+                    <div class="flex flex-wrap gap-3 text-2xl text-slate-700 dark:text-slate-300">
+                        <i class="fa-brands fa-cc-visa hover:text-sky-600 dark:hover:text-sky-400"></i>
+                        <i class="fa-brands fa-cc-mastercard hover:text-sky-600 dark:hover:text-sky-400"></i>
+                        <i class="fa-brands fa-cc-apple-pay hover:text-slate-900 dark:hover:text-white"></i>
+                        <i class="fa-solid fa-money-bill-wave hover:text-emerald-600 dark:hover:text-emerald-400"></i>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-3">جميع العمليات المالية آمنة ومشفّرة بمعايير PCI-DSS العالمية بعملة الشيكل الإسرائيلي الجديد (₪).</p>
+                </div>
+
+            </div>
+
+            <div class="pt-8 border-t border-slate-200 dark:border-slate-900 text-center text-slate-500 text-[11px] flex flex-col sm:flex-row justify-between items-center gap-4">
+                <span>© 2026 متجر VORTEX MEN. جميع الحقوق محفوظة.</span>
+                <span>الأسعار شاملة ضريبة القيمة المضافة بالشيكل (₪).</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Expanded Database of Products across 7 Specialized Categories (70 Models Total) in Shekels (₪)
+        const STANDARD_SIZES = ["S", "M", "L", "XL", "2XL", "3XL", "4XL"];
+        const products = [
+            // ==========================================
+            // 1. قسم الكاجوال (casual) - 10 موديلات
+            // ==========================================
+            {
+                id: 101,
+                name: "طقم كاجوال متكامل قطن فاخر",
+                category: "casual",
+                categoryLabel: "قسم الكاجوال",
+                price: 230,
+                originalPrice: 310,
+                rating: 4.9,
+                reviewsCount: 165,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTI4CQgHCWtzxlptBKiwAtih_8mqNDGa0zrfp7zHOJIrg&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#1e293b", "#475569", "#065f46"],
+                badge: "الأكثر مبيعاً",
+                badgeColor: "bg-emerald-500",
+                description: "طقم كاجوال عصري مريح مصنوع من القطن المصري الفاخر، مثالي للإطلالات اليومية السريعة والطلعات الشبابية."
+            },
+            {
+                id: 102,
+                name: "قميص كاجوال كتان صيفي خفيف",
+                category: "casual",
+                categoryLabel: "قسم الكاجوال",
+                price: 145,
+                originalPrice: 195,
+                rating: 4.8,
+                reviewsCount: 94,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqkvEak4kg5RgVXy6OAFUo4qRl0rI372SSbW20kFLK9ybfuiEAPqyR1cUn&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#ffffff", "#e2e8f0", "#0284c7"],
+                badge: "قماش كتان",
+                badgeColor: "bg-sky-500",
+                description: "قميص كاجوال أنيق بياقة عصرية وخامة كتان طبيعية تسمح بمرور الهواء وتمنحك انتعاشاً طوال اليوم."
+            },
+            {
+                id: 103,
+                name: "سويت شيرت كاجوال مطبوع ستريت ستايل",
+                category: "casual",
+                categoryLabel: "قسم الكاجوال",
+                price: 155,
+                originalPrice: 210,
+                rating: 4.7,
+                reviewsCount: 78,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThExMzF56t0MVwmzE9l4ZzZ-zqGDGP5Scqmr9CRNCkFA&s",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#000000", "#1e293b"],
+                badge: "موديل 2026",
+                badgeColor: "bg-indigo-500",
+                description: "سويت شيرت بتصميم شبابي عصري يتناسب مع بناطيل الجينز والتشينو لإطلالة كاجوال متجددة."
+            },
+            {
+                id: 104,
+                name: "قميص فلانيل كاروهات قطني ناعم",
+                category: "casual",
+                categoryLabel: "قسم الكاجوال",
+                price: 160,
+                originalPrice: 215,
+                rating: 4.8,
+                reviewsCount: 112,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTz8dlt_eLAnTDybEzCOhK6XN2C9tIoCTYfqDgzftk9ww&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#000000", "#451a03", "#0284c7"],
+                badge: "كلاسيك كاجوال",
+                badgeColor: "bg-amber-600",
+                description: "قميص كاروهات دافئ وأنيق يمكن ارتداؤه مغلقاً أو مفتوحاً فوق تيشيرت أبيض سادة."
+            },
+            {
+                id: 105,
+                name: "طقم تراك سوت رياضي كاجوال سحاب كامل",
+                category: "casual",
+                categoryLabel: "قسم الكاجوال",
+                price: 255,
+                originalPrice: 340,
+                rating: 4.9,
+                reviewsCount: 143,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYbrLoI8OnIMGkimHe1AS7xIvX3PmoSu9FMb18H0JChA&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#000000", "#1e293b"],
+                badge: "مريح جداً",
+                badgeColor: "bg-emerald-600",
+                description: "طقم كاجوال عملي للسفر والنادي والمشاوير اليومية بخامة مرنة لا تتجعد."
+            },
+            {
+                id: 106,
+                name: "قميص جينز دنيم فاتح بغسلة عصرية",
+                category: "casual",
+                categoryLabel: "قسم الكاجوال",
+                price: 175,
+                originalPrice: 235,
+                rating: 4.7,
+                reviewsCount: 86,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYq3AjppC2YpVEx5vxKU02Z05qnezZ9X8nO-Y7IUD_Nw&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#0284c7", "#1e293b"],
+                badge: "دنيم فاخر",
+                badgeColor: "bg-sky-600",
+                description: "قميص دنيم متوسط السماكة بأزرار كبس معدنية وقصة شبابية تمنحك مظهر كاجوال جريء."
+            },
+            {
+                id: 107,
+                name: "طقم صيفي شورت وقميص منقوش هاواي",
+                category: "casual",
+                categoryLabel: "قسم الكاجوال",
+                price: 190,
+                originalPrice: 260,
+                rating: 4.6,
+                reviewsCount: 64,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzFboZrxCIUSDxBS3F9J1ea6hBTmBHicIPWGiWGB0pRQ&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#ffffff", "#065f46", "#0284c7"],
+                badge: "إطلالة عطلات",
+                badgeColor: "bg-amber-500",
+                description: "طقم صيفي خفيف مثالي للرحلات البحرية وأيام الصيف الحارة بخامة فيسكوز باردة."
+            },
+            {
+                id: 108,
+                name: "اوفر شيرت كاجوال بجيوب صدر مزدوجة",
+                category: "casual",
+                categoryLabel: "قسم الكاجوال",
+                price: 210,
+                originalPrice: 280,
+                rating: 4.9,
+                reviewsCount: 105,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7xDjttlao_WSA4KcBhYOw_oFi2pq1Qn1mvhW3dj6j-g&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#065f46", "#451a03", "#1e293b"],
+                badge: "تريند 2026",
+                badgeColor: "bg-indigo-600",
+                description: "قطعة متعددة الاستخدامات تجمع بين القميص والجاكيت الخفيف لإطلالة طبقات عصرية."
+            },
+            {
+                id: 109,
+                name: "هودي كاجوال سادة بقصة ريلاكس فيت",
+                category: "casual",
+                categoryLabel: "قسم الكاجوال",
+                price: 170,
+                originalPrice: 225,
+                rating: 4.8,
+                reviewsCount: 130,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSs5EDpJ-_7Cu_lXLTjmzKAgd_pZtnrEKfZHLi4lzOEpg&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#000000", "#1e293b", "#065f46"],
+                badge: "قطن ناعم",
+                badgeColor: "bg-sky-500",
+                description: "هودي كاجوال بقبعة مزدوجة وجيب أمامي واسع، مناسب لجميع الأوقات."
+            },
+            {
+                id: 110,
+                name: "قميص كاجوال ياقة صينية (Mandarin Collar)",
+                category: "casual",
+                categoryLabel: "قسم الكاجوال",
+                price: 140,
+                originalPrice: 190,
+                rating: 4.8,
+                reviewsCount: 91,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbg60eFkC_aw8u_sZEIrHhPaTZKOemBhVFAdDOtePtQQ&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#ffffff", "#1e293b", "#0284c7"],
+                badge: "تصميم عصري",
+                badgeColor: "bg-emerald-500",
+                description: "قميص شبابي بياقة دائرية بدون طية يمنحك مظهراً نظيفاً ومرتباً في اللقاءات غير الرسمية."
+            },
+
+            // ==========================================
+            // 2. قسم البناطيل (pants) - 10 موديلات
+            // ==========================================
+            {
+                id: 201,
+                name: "بنطال جينز سترتش كلاسيكي مريح",
+                category: "pants",
+                categoryLabel: "قسم البناطيل",
+                price: 160,
+                originalPrice: 220,
+                rating: 4.8,
+                reviewsCount: 140,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz4zkU__hL9Wy7-ZipatNWhgyccp0wMmJ2mgRarrE98w&s",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#1e293b", "#0284c7", "#000000"],
+                badge: "الأكثر طلباً",
+                badgeColor: "bg-sky-600",
+                description: "جينز رجالي بتقنية Flex-Fit المرنة التي تحافظ على الشكل الأنيق وتمنحك راحة كاملة عند الجلوس والحركة."
+            },
+            {
+                id: 202,
+                name: "بنطال تشينو قطني بقصة مستقيمة",
+                category: "pants",
+                categoryLabel: "قسم البناطيل",
+                price: 175,
+                originalPrice: 230,
+                rating: 4.7,
+                reviewsCount: 112,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQopQIEkloZxPgWt6dfr9OgOKqTi9EtCuav2VSiMSteKw&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#451a03", "#1e293b", "#065f46"],
+                badge: "عملي وأنيق",
+                badgeColor: "bg-emerald-600",
+                description: "بنطال تشينو يجمع بين رسمية القماش وراحة البنطال اليومي، مثالي للعمل والجامعات واللقاءات."
+            },
+            {
+                id: 203,
+                name: "بنطال كارجو بجيوب جانبية عصرية",
+                category: "pants",
+                categoryLabel: "قسم البناطيل",
+                price: 185,
+                originalPrice: 245,
+                rating: 4.9,
+                reviewsCount: 96,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3UPGtZ9TcDLHMJ6ONNxk660oYwWwX6fBPySa5rdYqYw&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#065f46", "#000000", "#451a03"],
+                badge: "تريند الموسم",
+                badgeColor: "bg-amber-500",
+                description: "بنطال كارجو بقماش جباردين متين وجيوب جانبية عملية بتصميم عصري يناسب الإطلالات الشبابية."
+            },
+            {
+                id: 204,
+                name: "بنطال قماش رسمي سليم فيت",
+                category: "pants",
+                categoryLabel: "قسم البناطيل",
+                price: 195,
+                originalPrice: 260,
+                rating: 4.8,
+                reviewsCount: 84,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwei2STHYDszqgY9hqIH80IR1Rsu4B1UUAXEFMecJoxA&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#000000", "#1e293b"],
+                badge: "مقاوم للتجعد",
+                badgeColor: "bg-indigo-600",
+                description: "بنطال قماش فاخر بكسرة أمامية أنيقة يناسب البليزرات والقمصان الرسمية في المكتب والمناسبات."
+            },
+            {
+                id: 205,
+                name: "بنطال جوجر رياضي قطني بخصر مطاطي",
+                category: "pants",
+                categoryLabel: "قسم البناطيل",
+                price: 135,
+                originalPrice: 180,
+                rating: 4.7,
+                reviewsCount: 152,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpoQqonY2wbgVicOVSaWZHBuGfBo67_E2jcm-aJ1otCw&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#000000", "#1e293b", "#065f46"],
+                badge: "راحة يومية",
+                badgeColor: "bg-sky-500",
+                description: "بنطال جوجر عصري بأساور سفلية مرنة وخامة قطنية عالية الجودة للرياضة والمنزل."
+            },
+            {
+                id: 206,
+                name: "بنطال جينز أسود فاحم بخصر مريح",
+                category: "pants",
+                categoryLabel: "قسم البناطيل",
+                price: 165,
+                originalPrice: 225,
+                rating: 4.9,
+                reviewsCount: 178,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ49rJinju3kB8yv5oLdIaJOs0T3FyEx52aj6HCbqQcRQ&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#000000"],
+                badge: "لون ثابت",
+                badgeColor: "bg-emerald-500",
+                description: "جينز أسود معالج بتقنية تثبيت اللون لمنع البهتان مع الغسيل المتكرر."
+            },
+            {
+                id: 207,
+                name: "بنطال كتان صيفي برباط خصر",
+                category: "pants",
+                categoryLabel: "قسم البناطيل",
+                price: 155,
+                originalPrice: 210,
+                rating: 4.6,
+                reviewsCount: 69,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVAq3_HyZWvv-E8Z5kR92d2w68XBRc_uvxlEIR4_Mdw84mFyHfIpJKzuI&s",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#ffffff", "#451a03", "#1e293b"],
+                badge: "خفيف وبارد",
+                badgeColor: "bg-amber-500",
+                description: "بنطال كتان بقصة مريحة وتهوية ممتازة مثالي لأجواء الصيف والسفر."
+            },
+            {
+                id: 208,
+                name: "بنطال جينز وايد ليج (قصة واسعة)",
+                category: "pants",
+                categoryLabel: "قسم البناطيل",
+                price: 180,
+                originalPrice: 240,
+                rating: 4.8,
+                reviewsCount: 93,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjuNw4s5t23tejcuMApH9uE27oYcmhxtPO4oS-SomwWA&s",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#0284c7", "#1e293b", "#000000"],
+                badge: "ستريت ستايل",
+                badgeColor: "bg-indigo-500",
+                description: "جينز بقصة أرجل واسعة على الطراز العصري الحديث مع دنيم متين عالي الجودة."
+            },
+            {
+                id: 209,
+                name: "بنطال مخمل مضلع (Corduroy) شتوي",
+                category: "pants",
+                categoryLabel: "قسم البناطيل",
+                price: 190,
+                originalPrice: 255,
+                rating: 4.7,
+                reviewsCount: 58,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-z5j5Ywv3XbgUQK8nBIqlvaD7L79TSlg7sJ9XDONr1A&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#451a03", "#065f46", "#000000"],
+                badge: "دفء وأناقة",
+                badgeColor: "bg-amber-600",
+                description: "بنطال مخمل مضلع ناعم يضفي لمسة كلاسيكية دافئة على إطلالتك في فصلي الخريف والشتاء."
+            },
+            {
+                id: 210,
+                name: "بنطال رياضي تقني مقاوم للماء",
+                category: "pants",
+                categoryLabel: "قسم البناطيل",
+                price: 170,
+                originalPrice: 230,
+                rating: 4.8,
+                reviewsCount: 77,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmYeRzzPabJu5KiMU7nleUzGN9ZW581uDUim1XvHHvQw&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#000000", "#1e293b"],
+                badge: "عملي للرياضة",
+                badgeColor: "bg-sky-600",
+                description: "بنطال خفيف سريع الجفاف مزود بجيوب بسحاب لحفظ الهاتف والمفاتيح أثناء الجري والتمارين."
+            },
+
+            // ==========================================
+            // 3. قسم البلايز (tops) - 10 موديلات
+            // ==========================================
+            {
+                id: 301,
+                name: "بلوزة بولو بيكيه قطن كلاسيك",
+                category: "tops",
+                categoryLabel: "قسم البلايز",
+                price: 125,
+                originalPrice: 170,
+                rating: 4.8,
+                reviewsCount: 164,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_epPRalFJNgN8wtJOnslArre5pxBwaHt8ZGpyhAVMtg&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#065f46", "#1e293b", "#ffffff"],
+                badge: "قطن 100%",
+                badgeColor: "bg-emerald-500",
+                description: "بلوزة بولو رجالية بياقة محبوكة متينة تحافظ على شكلها وألوانها مع الغسيل المتكرر."
+            },
+            {
+                id: 302,
+                name: "بلوزة تريكو صوف ناعمة برقبة دائرية",
+                category: "tops",
+                categoryLabel: "قسم البلايز",
+                price: 195,
+                originalPrice: 260,
+                rating: 4.7,
+                reviewsCount: 83,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjS9erkQgv4M2TUJ9Ge9ThCgKOVktx4bYxVWmOeoHhjg&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#1e293b", "#451a03", "#065f46"],
+                badge: "شتوي ناعم",
+                badgeColor: "bg-indigo-500",
+                description: "بلوزة محبوكة بدقة من خيوط قطنية وصوفية فائقة النعومة، مثالية للارتداء وحدها أو فوق القمصان."
+            },
+            {
+                id: 303,
+                name: "بلوزة تيشيرت سادة بيسك فاخرة",
+                category: "tops",
+                categoryLabel: "قسم البلايز",
+                price: 90,
+                originalPrice: 130,
+                rating: 4.9,
+                reviewsCount: 215,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQWucSBalkq0LZQ_pAPGlSK_mmj9JQRBaPicTDuEQgRg&s",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#000000", "#ffffff", "#0284c7"],
+                badge: "سعر مميز",
+                badgeColor: "bg-sky-500",
+                description: "بلوزة تيشيرت أساسية بقصة مثالية وخامة قطنية ناعمة لا غنى عنها في خزانة كل رجل."
+            },
+            {
+                id: 304,
+                name: "بلوزة هاف نك (ياقة مرتفعة) قطن سترتش",
+                category: "tops",
+                categoryLabel: "قسم البلايز",
+                price: 135,
+                originalPrice: 180,
+                rating: 4.9,
+                reviewsCount: 148,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1EEuJaxWvGYNO4zjECmgUYEwNgmwkkTIirMWbEq4cCA&s",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#000000", "#ffffff", "#451a03"],
+                badge: "الأكثر أناقة",
+                badgeColor: "bg-amber-600",
+                description: "بلوزة بياقة نصف مرتفعة تمنحك إطلالة راقية للغاية عند ارتدائها تحت البليزر أو المعطف."
+            },
+            {
+                id: 305,
+                name: "بلوزة كم طويل هينلي بأزرار أمامية",
+                category: "tops",
+                categoryLabel: "قسم البلايز",
+                price: 115,
+                originalPrice: 155,
+                rating: 4.7,
+                reviewsCount: 92,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6kejqiBeuq6cRy75a0eWAbAsmlX9oMYgkDrIhi1mx1g&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#1e293b", "#065f46", "#ffffff"],
+                badge: "قطن عضوي",
+                badgeColor: "bg-emerald-600",
+                description: "بلوزة قطنية بأكمام طويلة و3 أزرار عند الصدر لإطلالة رجالية كاجوال مريحة."
+            },
+            {
+                id: 306,
+                name: "بلوزة تريكو بسحاب ربع ياقة (Quarter Zip)",
+                category: "tops",
+                categoryLabel: "قسم البلايز",
+                price: 210,
+                originalPrice: 275,
+                rating: 4.9,
+                reviewsCount: 119,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF6QxAIA1V04T3AOpyYphFDVzKm3Vt9dqda9TVqXm4NdZzX1mi7lE3ecsf&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#1e293b", "#000000", "#451a03"],
+                badge: "فخامة كلاسيك",
+                badgeColor: "bg-indigo-600",
+                description: "بلوزة صوفية بسحاب معدني عند الرقبة تجمع بين الدفء والمظهر الرسمي الأنيق."
+            },
+            {
+                id: 307,
+                name: "بلوزة تيشيرت أوفرسايز ثقيل 240 جرام",
+                category: "tops",
+                categoryLabel: "قسم البلايز",
+                price: 110,
+                originalPrice: 150,
+                rating: 4.8,
+                reviewsCount: 175,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0fNfrmx0uiXsZDImdg3gINjOIJBWtgOchChTZp7NehQ&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#000000", "#ffffff", "#065f46"],
+                badge: "قصة عصرية",
+                badgeColor: "bg-sky-600",
+                description: "تيشيرت بوزن ثقيل وقصة أكتاف منسدلة يحافظ على قوامه دون أن يلتصق بالجسم."
+            },
+            {
+                id: 308,
+                name: "بلوزة بولو تريكو محبوكة بدون أزرار",
+                category: "tops",
+                categoryLabel: "قسم البلايز",
+                price: 165,
+                originalPrice: 220,
+                rating: 4.8,
+                reviewsCount: 74,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-DlSzJfP2gxXRkqJ44t_kH6CXdHscBXPFii_XLyLJYg&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#451a03", "#1e293b", "#ffffff"],
+                badge: "ستايل إيطالي",
+                badgeColor: "bg-amber-500",
+                description: "بلوزة بولو محبوكة بفتحة رقبة V أنيقة تضفي لمسة فاخرة على إطلالتك المسائية."
+            },
+            {
+                id: 309,
+                name: "بلوزة تيرتل نك (رقبة كاملة) شتوية",
+                category: "tops",
+                categoryLabel: "قسم البلايز",
+                price: 150,
+                originalPrice: 200,
+                rating: 4.7,
+                reviewsCount: 103,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwz-c58Lnn815U_GxzOpq78uJqa0gHpSvWnnSVyPSttQ&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#000000", "#1e293b", "#451a03"],
+                badge: "أساسي للشتاء",
+                badgeColor: "bg-slate-700",
+                description: "بلوزة برقبة طويلة مطوية توفر دفئاً مثالياً وأناقة كلاسيكية لا تبطل موضتها."
+            },
+            {
+                id: 310,
+                name: "بلوزة رياضية دراي فيت سريعة الجفاف",
+                category: "tops",
+                categoryLabel: "قسم البلايز",
+                price: 105,
+                originalPrice: 145,
+                rating: 4.8,
+                reviewsCount: 129,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSa9ayMJjFGImsuraO76V1h9lnXt5OvM5bAWVxwSp5eQ&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#0284c7", "#000000", "#ffffff"],
+                badge: "للنادي والجري",
+                badgeColor: "bg-emerald-500",
+                description: "بلوزة رياضية بتقنية طرد الرطوبة والتهوية العالية للتمارين المكثفة."
+            },
+
+            // ==========================================
+            // 4. قسم الجاكيتات والبالطوهات (jackets) - 10 موديلات
+            // ==========================================
+            {
+                id: 401,
+                name: "بالطو صوف كلاسيكي طويل (Overcoat)",
+                category: "jackets",
+                categoryLabel: "الجاكيتات والبالطوهات",
+                price: 460,
+                originalPrice: 620,
+                rating: 4.9,
+                reviewsCount: 91,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqAzIDvLENjkhdJqSD2vCKb3UiDUQSZcqil-k7u2FV-A&s=10",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#451a03", "#1e293b"],
+                badge: "فخامة الشتاء",
+                badgeColor: "bg-amber-600",
+                description: "بالطو رجالي طويل من الصوف الفاخر يمنحك حضوراً مهيباً ودفئاً استثنائياً فوق البدلات أو الملابس اليومية."
+            },
+            {
+                id: 402,
+                name: "جاكيت جلد أسود بتصميم موتو عصري",
+                category: "jackets",
+                categoryLabel: "الجاكيتات والبالطوهات",
+                price: 390,
+                originalPrice: 520,
+                rating: 4.8,
+                reviewsCount: 74,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxYHyRGNMjGTKgxCWn80xyz8KWbuXaiQp03py1kQmp8w&s",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#000000", "#451a03"],
+                badge: "خصم 25%",
+                badgeColor: "bg-rose-500",
+                description: "جاكيت ببطانة دافئة ولمسة جلدية فاخرة مع سحابات معدنية متينة لإطلالة رجالية جريئة."
+            },
+            {
+                id: 403,
+                name: "جاكيت بامبر شتوي مبطن مقاوم للرياح",
+                category: "jackets",
+                categoryLabel: "الجاكيتات والبالطوهات",
+                price: 295,
+                originalPrice: 390,
+                rating: 4.7,
+                reviewsCount: 118,
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#065f46", "#1e293b", "#000000"],
+                badge: "مقاوم للمطر",
+                badgeColor: "bg-sky-600",
+                description: "جاكيت عملي خفيف الوزن وعالي التدفئة، مزود بطبقة خارجية مقاومة للرياح والأمطار الخفيفة."
+            },
+            {
+                id: 404,
+                name: "جاكيت منفوخ (Puffer Jacket) فائق التدفئة",
+                category: "jackets",
+                categoryLabel: "الجاكيتات والبالطوهات",
+                price: 330,
+                originalPrice: 440,
+                rating: 4.9,
+                reviewsCount: 142,
+                image: "https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&fit=crop&w=600&q=80",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#000000", "#1e293b", "#0284c7"],
+                badge: "عزل حراري",
+                badgeColor: "bg-indigo-600",
+                description: "جاكيت بافر محشو بألياف حرارية خفيفة تحفظ حرارة الجسم في أبرد أيام الشتاء."
+            },
+            {
+                id: 405,
+                name: "بالطو ترينش كوت مقاوم للمطر بحزام",
+                category: "jackets",
+                categoryLabel: "الجاكيتات والبالطوهات",
+                price: 420,
+                originalPrice: 560,
+                rating: 4.8,
+                reviewsCount: 63,
+                image: "https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=600&q=80",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#451a03", "#1e293b"],
+                badge: "أناقة بريطانية",
+                badgeColor: "bg-amber-600",
+                description: "معطف ترينش كلاسيكي بطول متوسط وقماش طارد للماء مع حزام خصر لإطلالة راقية."
+            },
+            {
+                id: 406,
+                name: "جاكيت جينز مبطن بالفرو (Sherpa Denim)",
+                category: "jackets",
+                categoryLabel: "الجاكيتات والبالطوهات",
+                price: 275,
+                originalPrice: 360,
+                rating: 4.8,
+                reviewsCount: 97,
+                image: "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=600&q=80",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#0284c7", "#1e293b", "#000000"],
+                badge: "مبطن فرو",
+                badgeColor: "bg-sky-500",
+                description: "جاكيت دنيم كلاسيكي بياقة وبطانة داخلية من الفرو الصناعي الناعم للدفء والأناقة."
+            },
+            {
+                id: 407,
+                name: "جاكيت باركا شتوي بقبعة فرو قابلة للفصل",
+                category: "jackets",
+                categoryLabel: "الجاكيتات والبالطوهات",
+                price: 410,
+                originalPrice: 540,
+                rating: 4.9,
+                reviewsCount: 85,
+                image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=600&q=80",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#065f46", "#000000", "#1e293b"],
+                badge: "للأجواء القاسية",
+                badgeColor: "bg-emerald-600",
+                description: "جاكيت باركا طويل مبطن بالكامل مع جيوب متعددة لتدفئة اليدين وحماية كاملة من البرد."
+            },
+            {
+                id: 408,
+                name: "جاكيت سويدي (شامواه) كلاسيك بأزرار",
+                category: "jackets",
+                categoryLabel: "الجاكيتات والبالطوهات",
+                price: 345,
+                originalPrice: 460,
+                rating: 4.8,
+                reviewsCount: 59,
+                image: "https://images.unsplash.com/photo-1559551409-dadc959f76b8?auto=format&fit=crop&w=600&q=80",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#451a03", "#1e293b"],
+                badge: "ملمس مخملي",
+                badgeColor: "bg-amber-500",
+                description: "جاكيت شامواه فاخر بملمس ناعم وقصة أنيقة تناسب الخروجات المسائية والمناسبات."
+            },
+            {
+                id: 409,
+                name: "فيست شتوي مبطن بدون أكمام (Gilet)",
+                category: "jackets",
+                categoryLabel: "الجاكيتات والبالطوهات",
+                price: 185,
+                originalPrice: 245,
+                rating: 4.7,
+                reviewsCount: 108,
+                image: "https://images.unsplash.com/photo-1608063615781-e2ef8c73d114?auto=format&fit=crop&w=600&q=80",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#000000", "#1e293b", "#065f46"],
+                badge: "عملي وخفيف",
+                badgeColor: "bg-sky-600",
+                description: "جاكيت بدون أكمام مثالي للارتداء فوق الهودي أو البلوفر في الأجواء الخريفية والربيعية."
+            },
+            {
+                id: 410,
+                name: "جاكيت فارسيتي جامعي بأكمام جلدية",
+                category: "jackets",
+                categoryLabel: "الجاكيتات والبالطوهات",
+                price: 280,
+                originalPrice: 370,
+                rating: 4.8,
+                reviewsCount: 121,
+                image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=600&q=80",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#000000", "#1e293b", "#065f46"],
+                badge: "ستايل شبابي",
+                badgeColor: "bg-indigo-500",
+                description: "جاكيت بيسبول كلاسيكي بأساور مخططة وأزرار كبس لإطلالة شبابية مميزة."
+            },
+
+            // ==========================================
+            // 5. قسم البدلات الرسمية (suits) - 10 موديلات
+            // ==========================================
+            {
+                id: 501,
+                name: "بدلة رسمية إيطالية بريميوم 3 قطع",
+                category: "suits",
+                categoryLabel: "البدلات الرسمية",
+                price: 540,
+                originalPrice: 750,
+                rating: 4.9,
+                reviewsCount: 138,
+                image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=600&q=80",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#1e293b", "#000000"],
+                badge: "الأكثر مبيعاً",
+                badgeColor: "bg-amber-500",
+                description: "بدلة رسمية متكاملة صممت بأرقى معايير الخياطة الإيطالية من صوف مارينو الفاخر للأعراس والمناسبات الرسمية."
+            },
+            {
+                id: 502,
+                name: "بليزر رسمي كلاسيك للأعمال والاجتماعات",
+                category: "suits",
+                categoryLabel: "البدلات الرسمية",
+                price: 320,
+                originalPrice: 430,
+                rating: 4.8,
+                reviewsCount: 64,
+                image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#1e293b", "#000000"],
+                badge: "تفصيل دقيق",
+                badgeColor: "bg-indigo-600",
+                description: "بليزر رسمي بقصة انسيابية أنيقة يتناغم مع القمصان الرسمية وبناطيل القماش لإطلالة رجال الأعمال."
+            },
+            {
+                id: 503,
+                name: "قميص بدلة رسمي أبيض مقاوم للتجعد",
+                category: "suits",
+                categoryLabel: "البدلات الرسمية",
+                price: 155,
+                originalPrice: 210,
+                rating: 4.9,
+                reviewsCount: 204,
+                image: "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=600&q=80",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#ffffff", "#0284c7"],
+                badge: "ضد التجعد",
+                badgeColor: "bg-emerald-500",
+                description: "قميص رسمي بتقنية Non-Iron يحافظ على مظهره المكوي طوال يوم العمل والمناسبات."
+            },
+            {
+                id: 504,
+                name: "بدلة توكسيدو سوداء للسهرات والأعراس",
+                category: "suits",
+                categoryLabel: "البدلات الرسمية",
+                price: 620,
+                originalPrice: 840,
+                rating: 5.0,
+                reviewsCount: 82,
+                image: "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=600&q=80",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#000000"],
+                badge: "توكسيدو ملكي",
+                badgeColor: "bg-amber-600",
+                description: "بدلة توكسيدو فاخرة بياقة ساتان لامعة مصممة خصيصاً للعرسان والمناسبات المسائية الكبرى."
+            },
+            {
+                id: 505,
+                name: "بدلة كحلية بخطوط طولية رفيعة (Pinstripe)",
+                category: "suits",
+                categoryLabel: "البدلات الرسمية",
+                price: 510,
+                originalPrice: 690,
+                rating: 4.8,
+                reviewsCount: 71,
+                image: "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=600&q=80",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#1e293b"],
+                badge: "ستايل رجال أعمال",
+                badgeColor: "bg-sky-600",
+                description: "بدلة كحلية مخططة تمنح القوام طولاً وأناقة كلاسيكية لافتة في الاجتماعات الرسمية."
+            },
+            {
+                id: 506,
+                name: "بدلة صيفية كتان بيج فاتح للمناسبات النهارية",
+                category: "suits",
+                categoryLabel: "البدلات الرسمية",
+                price: 470,
+                originalPrice: 630,
+                rating: 4.8,
+                reviewsCount: 59,
+                image: "https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&fit=crop&w=600&q=80",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#451a03", "#ffffff"],
+                badge: "خفيفة للصيف",
+                badgeColor: "bg-emerald-600",
+                description: "بدلة صيفية بخامة الكتان والقطن الممزوج تضمن لك الأناقة والانتعاش في حفلات النهار."
+            },
+            {
+                id: 507,
+                name: "سديري رسمي كلاسيك (Waistcoat) صوف",
+                category: "suits",
+                categoryLabel: "البدلات الرسمية",
+                price: 165,
+                originalPrice: 220,
+                rating: 4.7,
+                reviewsCount: 48,
+                image: "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=600&q=80",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#1e293b", "#000000", "#451a03"],
+                badge: "قطعة مكملة",
+                badgeColor: "bg-indigo-500",
+                description: "سديري رسمي بـ 5 أزرار وحزام خلفي قابل للتعديل لإضافة لمسة فخامة تحت البليزر."
+            },
+            {
+                id: 508,
+                name: "بدلة مزدوجة الصدر (Double Breasted) فاخرة",
+                category: "suits",
+                categoryLabel: "البدلات الرسمية",
+                price: 580,
+                originalPrice: 780,
+                rating: 4.9,
+                reviewsCount: 67,
+                image: "https://images.unsplash.com/photo-1555069519-127aadedf1ee?auto=format&fit=crop&w=600&q=80",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#1e293b", "#000000"],
+                badge: "تصميم إيطالي",
+                badgeColor: "bg-amber-500",
+                description: "بدلة بصفين من الأزرار وياقة عريضة تعكس قمة الذوق الرفيع والشخصية القيادية."
+            },
+            {
+                id: 509,
+                name: "قميص رسمي سماوي بأساور أزرار كبك",
+                category: "suits",
+                categoryLabel: "البدلات الرسمية",
+                price: 170,
+                originalPrice: 225,
+                rating: 4.8,
+                reviewsCount: 95,
+                image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80",
+                sizes: [...STANDARD_SIZES],
+                colors: ["#0284c7", "#ffffff"],
+                badge: "قطن مصري",
+                badgeColor: "bg-sky-500",
+                description: "قميص رسمي فاخر بأساور فرنسية مخصصة لأزرار الكبك للمناسبات الرفيعة."
+            },
+            {
+                id: 510,
+                name: "طقم ربطة عنق حرير ومنديل جيب رسمي",
+                category: "suits",
+                categoryLabel: "البدلات الرسمية",
+                price: 85,
+                originalPrice: 120,
+                rating: 4.9,
+                reviewsCount: 141,
+                image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80",
+                sizes: ["مقاس موحد"],
+                colors: ["#1e293b", "#000000", "#451a03"],
+                badge: "حرير طبيعي",
+                badgeColor: "bg-emerald-500",
+                description: "طقم متناسق من ربطة العنق الحريرية ومنديل الجيب لإكمال أناقة بدلتك الرسمية."
+            },
+
+            // ==========================================
+            // 6. قسم الأحذية (shoes) - 10 موديلات
+            // ==========================================
+            {
+                id: 701,
+                name: "حذاء أكسفورد جلد طبيعي فاخر",
+                category: "shoes",
+                categoryLabel: "قسم الأحذية",
+                price: 340,
+                originalPrice: 450,
+                rating: 4.9,
+                reviewsCount: 89,
+                image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=600&q=80",
+                sizes: ["40", "41", "42", "43", "44", "45", "46"],
+                colors: ["#451a03", "#000000"],
+                badge: "جلد طبيعي 100%",
+                badgeColor: "bg-amber-600",
+                description: "حذاء رسمي مصنوع يدوياً من الجلد الطبيعي الفاخر بنعل طبي مريح للمشي لساعات طويلة."
+            },
+            {
+                id: 702,
+                name: "حذاء سنيكرز رياضي عصري خفيف",
+                category: "shoes",
+                categoryLabel: "قسم الأحذية",
+                price: 260,
+                originalPrice: 350,
+                rating: 4.8,
+                reviewsCount: 147,
+                image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80",
+                sizes: ["40", "41", "42", "43", "44", "45"],
+                colors: ["#ffffff", "#000000", "#0284c7"],
+                badge: "خفيف الوزن",
+                badgeColor: "bg-sky-500",
+                description: "سنيكرز رجالي بتصميم عصري ونعل ممتص للصدمات، يتناسق مع الجينز والملابس الكاجوال."
+            },
+            {
+                id: 703,
+                name: "بوط تشيلسي جلدي شتوي أنيق",
+                category: "shoes",
+                categoryLabel: "قسم الأحذية",
+                price: 375,
+                originalPrice: 490,
+                rating: 4.9,
+                reviewsCount: 72,
+                image: "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=600&q=80",
+                sizes: ["41", "42", "43", "44", "45", "46"],
+                colors: ["#451a03", "#000000"],
+                badge: "مقاوم للانزلاق",
+                badgeColor: "bg-emerald-600",
+                description: "بوط رجالي كلاسيكي يجمع بين الفخامة والدفء في الأيام الماطرة، سهل الارتداء بفضل المطاط الجانبي."
+            },
+            {
+                id: 704,
+                name: "حذاء لوفر (Loafer) شامواه كلاسيك بدون رباط",
+                category: "shoes",
+                categoryLabel: "قسم الأحذية",
+                price: 290,
+                originalPrice: 380,
+                rating: 4.8,
+                reviewsCount: 95,
+                image: "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=600&q=80",
+                sizes: ["40", "41", "42", "43", "44", "45"],
+                colors: ["#1e293b", "#451a03", "#000000"],
+                badge: "ستايل إيطالي",
+                badgeColor: "bg-indigo-600",
+                description: "حذاء لوفر أنيق مثالي للبدلات الصيفية وبناطيل التشينو ببطانة داخلية ناعمة."
+            },
+            {
+                id: 705,
+                name: "حذاء جري رياضي بوسادة هوائية",
+                category: "shoes",
+                categoryLabel: "قسم الأحذية",
+                price: 285,
+                originalPrice: 370,
+                rating: 4.9,
+                reviewsCount: 163,
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80",
+                sizes: ["40", "41", "42", "43", "44", "45", "46"],
+                colors: ["#000000", "#0284c7", "#ffffff"],
+                badge: "للرياضة والجري",
+                badgeColor: "bg-emerald-500",
+                description: "حذاء رياضي عالي الأداء بنسيج شبكي يسمح بتهوية القدم ونعل مرن يمتص الصدمات."
+            },
+            {
+                id: 706,
+                name: "حذاء ديربي رسمي جلد لامع للمناسبات",
+                category: "shoes",
+                categoryLabel: "قسم الأحذية",
+                price: 325,
+                originalPrice: 430,
+                rating: 4.8,
+                reviewsCount: 61,
+                image: "https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?auto=format&fit=crop&w=600&q=80",
+                sizes: ["40", "41", "42", "43", "44", "45"],
+                colors: ["#000000", "#451a03"],
+                badge: "للبدلات الرسمية",
+                badgeColor: "bg-amber-600",
+                description: "حذاء ديربي بتصميم راقٍ يناسب حفلات الزفاف والاجتماعات الهامة."
+            },
+            {
+                id: 707,
+                name: "سنيكرز أبيض كلاسيك جلد ناعم",
+                category: "shoes",
+                categoryLabel: "قسم الأحذية",
+                price: 245,
+                originalPrice: 320,
+                rating: 4.9,
+                reviewsCount: 198,
+                image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=600&q=80",
+                sizes: ["40", "41", "42", "43", "44", "45"],
+                colors: ["#ffffff"],
+                badge: "الأكثر مبيعاً",
+                badgeColor: "bg-sky-600",
+                description: "الحذاء الأبيض الأساسي الذي يتماشى مع كل شيء في خزانتك من الجينز وحتى البدلة الكاجوال."
+            },
+            {
+                id: 708,
+                name: "بوط عسكري شتوي مقاوم للماء (Combat Boot)",
+                category: "shoes",
+                categoryLabel: "قسم الأحذية",
+                price: 395,
+                originalPrice: 510,
+                rating: 4.8,
+                reviewsCount: 84,
+                image: "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=600&q=80",
+                sizes: ["41", "42", "43", "44", "45", "46"],
+                colors: ["#000000", "#451a03"],
+                badge: "متانة فائقة",
+                badgeColor: "bg-slate-700",
+                description: "بوط شتوي متين بأربطة أمامية وسحاب جانبي لسهولة الارتداء في الأجواء الماطرة."
+            },
+            {
+                id: 709,
+                name: "حذاء موكاسين صيفي مريح للقيادة",
+                category: "shoes",
+                categoryLabel: "قسم الأحذية",
+                price: 230,
+                originalPrice: 300,
+                rating: 4.7,
+                reviewsCount: 76,
+                image: "https://images.unsplash.com/photo-1560343090-f0409e92791a?auto=format&fit=crop&w=600&q=80",
+                sizes: ["40", "41", "42", "43", "44", "45"],
+                colors: ["#451a03", "#1e293b", "#065f46"],
+                badge: "مرونة كاملة",
+                badgeColor: "bg-amber-500",
+                description: "حذاء موكاسين خفيف جداً بنعل مطاطي مرن يوفر أقصى درجات الراحة أثناء القيادة والمشي."
+            },
+            {
+                id: 710,
+                name: "سنيكرز هاي توب (رقبة مرتفعة) ستريت ستايل",
+                category: "shoes",
+                categoryLabel: "قسم الأحذية",
+                price: 275,
+                originalPrice: 360,
+                rating: 4.8,
+                reviewsCount: 112,
+                image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80",
+                sizes: ["40", "41", "42", "43", "44", "45"],
+                colors: ["#000000", "#ffffff", "#0284c7"],
+                badge: "تريند شبابي",
+                badgeColor: "bg-indigo-500",
+                description: "سنيكرز برقبة مرتفعة وتصميم جريء يمنحك ثباتاً للكاحل ومظهراً عصرياً لافتاً."
+            },
+
+            // ==========================================
+            // 7. قسم الطواقي واللفحات وكفافات الأيدي (winter_acc) - 10 موديلات
+            // ==========================================
+            {
+                id: 801,
+                name: "طقم طاقية صوف بيني ولفحة شتوية فاخرة",
+                category: "winter_acc",
+                categoryLabel: "طواقي ولفحات وكفافات",
+                price: 95,
+                originalPrice: 135,
+                rating: 4.9,
+                reviewsCount: 114,
+                image: "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?auto=format&fit=crop&w=600&q=80",
+                sizes: ["مقاس موحد"],
+                colors: ["#1e293b", "#000000", "#451a03"],
+                badge: "طقم متكامل",
+                badgeColor: "bg-sky-600",
+                description: "طقم شتوي دافئ مكون من طاقية صوف مبطنة بالفرو الناعم مع لفحة عنق طويلة وأنيقة."
+            },
+            {
+                id: 802,
+                name: "كفافات أيدي (قفازات) جلد مبطنة بالصوف",
+                category: "winter_acc",
+                categoryLabel: "طواقي ولفحات وكفافات",
+                price: 85,
+                originalPrice: 120,
+                rating: 4.8,
+                reviewsCount: 92,
+                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80",
+                sizes: ["S", "M", "L", "XL", "2XL", "3XL", "4XL"],
+                colors: ["#000000", "#451a03"],
+                badge: "تدعم اللمس",
+                badgeColor: "bg-amber-600",
+                description: "كفافات أيدي رجالية فاخرة مبطنة بالصوف الدافئ، وتدعم استخدام شاشات الهواتف الذكية دون الحاجة لخلعها."
+            },
+            {
+                id: 803,
+                name: "لفحة كشمير كلاسيكية ناعمة للرقبة",
+                category: "winter_acc",
+                categoryLabel: "طواقي ولفحات وكفافات",
+                price: 75,
+                originalPrice: 110,
+                rating: 4.7,
+                reviewsCount: 68,
+                image: "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=600&q=80",
+                sizes: ["مقاس موحد"],
+                colors: ["#1e293b", "#451a03", "#065f46"],
+                badge: "ملمس كشمير",
+                badgeColor: "bg-indigo-500",
+                description: "لفحة شتوية أنيقة بخامة الكشمير الناعمة تمنحك دفئاً مثالياً وتكمل أناقة البالطو أو البدلة."
+            },
+            {
+                id: 804,
+                name: "طاقية كاب كلاسيكية شتوية (Flat Cap)",
+                category: "winter_acc",
+                categoryLabel: "طواقي ولفحات وكفافات",
+                price: 65,
+                originalPrice: 95,
+                rating: 4.8,
+                reviewsCount: 54,
+                image: "https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=600&q=80",
+                sizes: ["S", "M", "L", "XL", "2XL", "3XL", "4XL"],
+                colors: ["#1e293b", "#451a03", "#000000"],
+                badge: "ستايل كلاسيك",
+                badgeColor: "bg-emerald-600",
+                description: "طاقية كاب رجالية من الصوف المحبوك بتصميم إنجليزي كلاسيكي يناسب الإطلالات الرسمية والكاجوال."
+            },
+            {
+                id: 805,
+                name: "طاقية بيني صوف مرينو مضلعة دافئة",
+                category: "winter_acc",
+                categoryLabel: "طواقي ولفحات وكفافات",
+                price: 55,
+                originalPrice: 80,
+                rating: 4.9,
+                reviewsCount: 135,
+                image: "https://images.unsplash.com/photo-1510598969022-c4c6c5d05769?auto=format&fit=crop&w=600&q=80",
+                sizes: ["مقاس موحد"],
+                colors: ["#000000", "#1e293b", "#065f46"],
+                badge: "الأكثر طلباً",
+                badgeColor: "bg-sky-600",
+                description: "طاقية شتوية خفيفة ودافئة جداً تحمي الرأس والأذنين من الهواء البارد."
+            },
+            {
+                id: 806,
+                name: "كفافات أيدي صوف محبوك مبطنة بالفليس",
+                category: "winter_acc",
+                categoryLabel: "طواقي ولفحات وكفافات",
+                price: 60,
+                originalPrice: 85,
+                rating: 4.7,
+                reviewsCount: 79,
+                image: "https://images.unsplash.com/photo-1545594861-3bef43ff2fc8?auto=format&fit=crop&w=600&q=80",
+                sizes: ["S", "M", "L", "XL", "2XL", "3XL", "4XL"],
+                colors: ["#1e293b", "#000000", "#451a03"],
+                badge: "دفء مضاعف",
+                badgeColor: "bg-amber-500",
+                description: "كفافات أيدي شتوية مرنة ومريحة للاستخدام اليومي والقيادة في الصباح الباكر."
+            },
+            {
+                id: 807,
+                name: "لفحة كاروهات شتوية بشراشيب كلاسيكية",
+                category: "winter_acc",
+                categoryLabel: "طواقي ولفحات وكفافات",
+                price: 80,
+                originalPrice: 115,
+                rating: 4.8,
+                reviewsCount: 88,
+                image: "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=600&q=80",
+                sizes: ["مقاس موحد"],
+                colors: ["#451a03", "#1e293b", "#000000"],
+                badge: "نقشة كلاسيك",
+                badgeColor: "bg-indigo-600",
+                description: "لفحة عنق عريضة بنقشة الكاروهات الراقية تضفي لمسة حيوية على المعاطف الداكنة."
+            },
+            {
+                id: 808,
+                name: "طاقية بيسبول كاب قطن سادة (Baseball Cap)",
+                category: "winter_acc",
+                categoryLabel: "طواقي ولفحات وكفافات",
+                price: 55,
+                originalPrice: 80,
+                rating: 4.8,
+                reviewsCount: 162,
+                image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=600&q=80",
+                sizes: ["مقاس موحد"],
+                colors: ["#000000", "#1e293b", "#ffffff"],
+                badge: "للصيف والشتاء",
+                badgeColor: "bg-emerald-500",
+                description: "طاقية كاب رياضية بإبزيم خلفي معدني قابل للتعديل لحماية الوجه من الشمس."
+            },
+            {
+                id: 809,
+                name: "كفافات أيدي رياضية حرارية مقاومة للماء والرياح",
+                category: "winter_acc",
+                categoryLabel: "طواقي ولفحات وكفافات",
+                price: 90,
+                originalPrice: 125,
+                rating: 4.9,
+                reviewsCount: 104,
+                image: "https://images.unsplash.com/photo-1516762689617-e1cffcef479d?auto=format&fit=crop&w=600&q=80",
+                sizes: ["S", "M", "L", "XL", "2XL", "3XL", "4XL"],
+                colors: ["#000000", "#1e293b"],
+                badge: "ضد الماء",
+                badgeColor: "bg-sky-500",
+                description: "كفافات أيدي تقنية مزودة بطبقة مانعة للانزلاق في راحة اليد، مثالية للدراجات والرحلات الشتوية."
+            },
+            {
+                id: 810,
+                name: "طقم شتوي 3 قطع (طاقية + لفحة + كفافات أيدي)",
+                category: "winter_acc",
+                categoryLabel: "طواقي ولفحات وكفافات",
+                price: 130,
+                originalPrice: 185,
+                rating: 5.0,
+                reviewsCount: 149,
+                image: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80",
+                sizes: ["مقاس موحد"],
+                colors: ["#000000", "#1e293b", "#451a03"],
+                badge: "باكج التوفير",
+                badgeColor: "bg-amber-600",
+                description: "طقم التدفئة المتكامل للرجل الأنيق: طاقية بيني مبطنة + لفحة عنق طويلة + كفافات أيدي متناسقة."
+            }
+        ];
+
+        // All Sizes List (S to 4XL + Shoe sizes)
+        const ALL_SIZES = ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "41", "42", "43", "44", "45"];
+
+        // State Management
+        let cart = [];
+        let wishlist = [];
+        let appliedDiscount = 0;
+        let selectedCategory = 'all';
+        let selectedSize = 'all';
+        let selectedColor = 'all';
+        let maxPrice = 1000;
+        let searchQuery = '';
+        let isDarkMode = false; // Light Theme Primary, Dark Theme Secondary
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initSizePills();
+            initCategoryFilters();
+            initColorFilters();
+            renderProducts();
+            startCountdown();
+            updateCartUI();
+        });
+
+        // Theme Switcher (Primary: Light, Secondary: Dark)
+        function initTheme() {
+            const savedTheme = localStorage.getItem('vortex_theme');
+            if (savedTheme === 'dark') {
+                isDarkMode = true;
+                document.documentElement.classList.add('dark');
+            } else {
+                isDarkMode = false;
+                document.documentElement.classList.remove('dark');
+            }
+            updateThemeButtonUI();
+        }
+
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            if (isDarkMode) {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('vortex_theme', 'dark');
+                showToast('تم تفعيل الثيم الداكن الفاخر 🌙', 'info');
+            } else {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('vortex_theme', 'light');
+                showToast('تم تفعيل الثيم الفاتح العصري ☀️', 'info');
+            }
+            updateThemeButtonUI();
+        }
+
+        function updateThemeButtonUI() {
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+            if (isDarkMode) {
+                icon.className = 'fa-solid fa-sun text-base text-amber-400';
+                label.innerText = 'فاتح';
+            } else {
+                icon.className = 'fa-solid fa-moon text-base text-slate-700';
+                label.innerText = 'داكن';
+            }
+        }
+
+        function toggleMobileNav() {
+            const nav = document.getElementById('mobile-nav');
+            nav.classList.toggle('hidden');
+        }
+
+        // Countdown Timer Logic
+        function startCountdown() {
+            let hours = 8, minutes = 42, seconds = 19;
+            setInterval(() => {
+                seconds--;
+                if (seconds < 0) { seconds = 59; minutes--; }
+                if (minutes < 0) { minutes = 59; hours--; }
+                if (hours < 0) { hours = 24; }
+                
+                document.getElementById('timer-hours').innerText = hours.toString().padStart(2, '0');
+                document.getElementById('timer-minutes').innerText = minutes.toString().padStart(2, '0');
+                document.getElementById('timer-seconds').innerText = seconds.toString().padStart(2, '0');
+            }, 1000);
+        }
+
+        // Initialize Size Pills in Hero & Filter
+        function initSizePills() {
+            const heroContainer = document.getElementById('hero-size-pills');
+            const filterContainer = document.getElementById('size-filter-grid');
+            const clothingSizes = ["S", "M", "L", "XL", "2XL", "3XL", "4XL"];
+            
+            heroContainer.innerHTML = clothingSizes.map(size => `
+                <button onclick="filterBySize('${size}'); document.getElementById('shop-section').scrollIntoView({behavior:'smooth'});" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800/80 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 border hover:bg-sky-600 hover:text-white dark:hover:bg-sky-500 dark:hover:text-white transition-all text-xs font-bold shadow-sm">
+                    ${size}
+                </button>
+            `).join('');
+
+            filterContainer.innerHTML = `
+                <button onclick="filterBySize('all')" class="col-span-4 py-1.5 rounded-lg text-xs font-bold border transition-all ${selectedSize === 'all' ? 'bg-sky-600 text-white border-sky-500' : 'bg-slate-100 dark:bg-slate-900 border-slate-300 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}">
+                    جميع المقاسات
+                </button>
+            ` + ALL_SIZES.map(size => `
+                <button onclick="filterBySize('${size}')" class="py-1.5 rounded-lg text-xs font-bold font-mono border transition-all ${selectedSize === size ? 'bg-sky-600 text-white border-sky-500' : 'bg-slate-100 dark:bg-slate-900 border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-sky-400'}">
+                    ${size}
+                </button>
+            `).join('');
+        }
+
+        // Initialize Category Filter UI (7 Categories without Plus-Size section)
+        function initCategoryFilters() {
+            const categoryPillsContainer = document.getElementById('category-pills-container');
+            const categoryFilterList = document.getElementById('category-filter-list');
+
+            const categories = [
+                { id: 'all', name: 'جميع الأقسام', icon: 'fa-layer-group' },
+                { id: 'casual', name: 'قسم الكاجوال', icon: 'fa-shirt' },
+                { id: 'pants', name: 'قسم البناطيل', icon: 'fa-socks' },
+                { id: 'tops', name: 'قسم البلايز', icon: 'fa-vest' },
+                { id: 'jackets', name: 'الجاكيتات والبالطوهات', icon: 'fa-snowflake' },
+                { id: 'suits', name: 'البدلات الرسمية', icon: 'fa-user-tie' },
+                { id: 'shoes', name: 'قسم الأحذية', icon: 'fa-shoe-prints' },
+                { id: 'winter_acc', name: 'طواقي ولفحات وكفافات', icon: 'fa-mitten' }
+            ];
+
+            categoryPillsContainer.innerHTML = categories.map(cat => `
+                <button onclick="filterByCategory('${cat.id}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap border flex items-center gap-2 transition-all ${selectedCategory === cat.id ? 'bg-gradient-to-r from-sky-600 to-blue-600 text-white border-sky-500 shadow-md shadow-sky-500/20' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-sky-400'}">
+                    <i class="fa-solid ${cat.icon}"></i>
+                    <span>${cat.name}</span>
+                </button>
+            `).join('');
+
+            categoryFilterList.innerHTML = categories.map(cat => `
+                <label class="flex items-center justify-between p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/50 cursor-pointer text-slate-700 dark:text-slate-300 font-medium">
+                    <div class="flex items-center gap-2">
+                        <input type="radio" name="cat" ${selectedCategory === cat.id ? 'checked' : ''} onchange="filterByCategory('${cat.id}')" class="accent-sky-600">
+                        <span>${cat.name}</span>
+                    </div>
+                </label>
+            `).join('');
+        }
+
+        function initColorFilters() {
+            const container = document.getElementById('color-filter-list');
+            const colors = [
+                { hex: '#000000', name: 'أسود' },
+                { hex: '#ffffff', name: 'أبيض' },
+                { hex: '#1e293b', name: 'كحلي' },
+                { hex: '#0284c7', name: 'سماوي' },
+                { hex: '#451a03', name: 'بني' },
+                { hex: '#065f46', name: 'زيتي' }
+            ];
+            container.innerHTML = `<button onclick="filterByColor('all')" class="text-xs font-bold px-2.5 py-1 rounded-lg border ${selectedColor === 'all' ? 'bg-sky-600 text-white border-sky-600' : 'text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-700'}">الكل</button>` + colors.map(c => `
+                <button onclick="filterByColor('${c.hex}')" title="${c.name}" class="w-6 h-6 rounded-full border-2 transition-transform hover:scale-125 ${selectedColor === c.hex ? 'border-sky-500 scale-125 ring-2 ring-sky-400/50' : 'border-slate-300 dark:border-slate-600'}" style="background-color: ${c.hex}"></button>
+            `).join('');
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            
+            let filtered = products.filter(p => {
+                const matchCat = selectedCategory === 'all' || p.category === selectedCategory;
+                const matchSize = selectedSize === 'all' || p.sizes.includes(selectedSize);
+                const matchColor = selectedColor === 'all' || p.colors.includes(selectedColor);
+                const matchPrice = p.price <= maxPrice;
+                const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.description.toLowerCase().includes(searchQuery.toLowerCase()) || p.categoryLabel.includes(searchQuery);
+                return matchCat && matchSize && matchColor && matchPrice && matchSearch;
+            });
+
+            // Sorting logic
+            const sortVal = document.getElementById('sort-select').value;
+            if (sortVal === 'price-low') filtered.sort((a,b) => a.price - b.price);
+            if (sortVal === 'price-high') filtered.sort((a,b) => b.price - a.price);
+            if (sortVal === 'rating') filtered.sort((a,b) => b.rating - a.rating);
+
+            document.getElementById('product-count-badge').innerText = `${filtered.length} موديل`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            grid.innerHTML = filtered.map(p => `
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+                    
+                    <!-- Product Image Container -->
+                    <div class="relative overflow-hidden h-72 bg-slate-200 dark:bg-slate-900">
+                        <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/600x700/1e293b/38bdf8?text=VORTEX+MEN'" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-70"></div>
+                        
+                        <!-- Badge Tag -->
+                        <span class="absolute top-3 right-3 ${p.badgeColor} text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow">
+                            ${p.badge}
+                        </span>
+
+                        <!-- Wishlist Toggle -->
+                        <button onclick="toggleWishlist(${p.id})" class="absolute top-3 left-3 w-8 h-8 rounded-full bg-white/85 dark:bg-slate-950/70 backdrop-blur-md text-slate-700 dark:text-slate-300 hover:text-rose-500 flex items-center justify-center transition-colors shadow-sm">
+                            <i class="${wishlist.includes(p.id) ? 'fa-solid fa-heart text-rose-500' : 'fa-regular fa-heart'}"></i>
+                        </button>
+
+                        <!-- Size Tags Overlay at Bottom of Image -->
+                        <div class="absolute bottom-3 right-3 left-3 flex flex-wrap gap-1">
+                            ${p.sizes.slice(0, 5).map(s => `
+                                <span class="bg-slate-950/80 backdrop-blur border border-white/15 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded text-slate-200">
+                                    ${s}
+                                </span>
+                            `).join('')}
+                            ${p.sizes.length > 5 ? `<span class="bg-slate-950/80 backdrop-blur border border-white/15 text-[9px] font-mono px-1.5 py-0.5 rounded text-amber-400 font-bold">+${p.sizes.length - 5}</span>` : ''}
+                        </div>
+                    </div>
+
+                    <!-- Product Information -->
+                    <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 mb-1">
+                                <span class="flex items-center gap-1 text-amber-500 font-bold">
+                                    <i class="fa-solid fa-star text-xs"></i>
+                                    <span>${p.rating}</span>
+                                    <span class="text-slate-400 dark:text-slate-500 font-normal">(${p.reviewsCount})</span>
+                                </span>
+                                <span class="text-[11px] text-sky-600 dark:text-sky-400 font-bold cursor-pointer hover:underline" onclick="openQuickView(${p.id})">نظرة سريعة</span>
+                            </div>
+
+                            <h3 class="font-bold text-slate-900 dark:text-white text-base group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors line-clamp-1">${p.name}</h3>
+                            <p class="text-slate-500 dark:text-slate-400 text-xs mt-1 line-clamp-2">${p.description}</p>
+                        </div>
+
+                        <!-- Price & Add Button -->
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-400 dark:text-slate-500 line-through block font-mono">${p.originalPrice} ₪</span>
+                                <span class="text-lg font-black text-slate-900 dark:text-white font-mono">${p.price} <span class="text-sm text-sky-600 dark:text-sky-400 font-sans font-bold">₪</span></span>
+                            </div>
+
+                            <button onclick="openQuickView(${p.id})" class="px-3.5 py-2 rounded-xl bg-sky-600/10 hover:bg-sky-600 dark:bg-sky-600/20 dark:hover:bg-sky-600 text-sky-700 dark:text-sky-400 hover:text-white dark:hover:text-white border border-sky-500/30 text-xs font-bold transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>اختر المقاس</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            `).join('');
+        }
+
+        function addToCart(productId, size) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingIndex = cart.findIndex(item => item.id === productId && item.selectedSize === size);
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    selectedSize: size,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`تمت إضافة "${product.name}" (${size}) إلى السلة!`, 'success');
+            toggleCartDrawer(true);
+        }
+
+        function updateCartQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const countBadge = document.getElementById('cart-count');
+            const drawerBadge = document.getElementById('drawer-cart-badge');
+            const container = document.getElementById('cart-items-container');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            countBadge.innerText = totalItems;
+            drawerBadge.innerText = `${totalItems} عناصر`;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-slate-400 dark:text-slate-500 space-y-3">
+                        <i class="fa-solid fa-bag-shopping text-4xl opacity-40"></i>
+                        <p class="text-sm font-semibold">عربة التسوق فارغة حالياً</p>
+                        <button onclick="toggleCartDrawer(false)" class="text-xs text-sky-600 dark:text-sky-400 font-bold hover:underline">ابدأ التسوق الآن</button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map((item, index) => `
+                    <div class="bg-slate-50 dark:bg-slate-950/60 p-3 rounded-2xl border border-slate-200 dark:border-slate-800/80 flex gap-3 items-center">
+                        <img src="${item.image}" class="w-16 h-20 object-cover rounded-xl bg-slate-200 dark:bg-slate-900">
+                        <div class="flex-grow space-y-1">
+                            <h4 class="text-xs font-bold text-slate-900 dark:text-white line-clamp-1">${item.name}</h4>
+                            <div class="flex items-center gap-2">
+                                <span class="bg-sky-500/10 text-sky-700 dark:text-sky-400 text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-sky-500/20">المقاس: ${item.selectedSize}</span>
+                            </div>
+                            <span class="text-xs font-black text-slate-800 dark:text-white font-mono block">${item.price} ₪</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1">
+                            <div class="flex items-center gap-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg p-1">
+                                <button onclick="updateCartQty(${index}, 1)" class="w-5 h-5 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white rounded flex items-center justify-center text-xs hover:bg-slate-200 dark:hover:bg-slate-700 font-bold">+</button>
+                                <span class="font-mono text-xs font-bold px-1.5 text-slate-900 dark:text-white">${item.qty}</span>
+                                <button onclick="updateCartQty(${index}, -1)" class="w-5 h-5 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white rounded flex items-center justify-center text-xs hover:bg-slate-200 dark:hover:bg-slate-700 font-bold">-</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Calculations in Shekels (₪)
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const discountAmount = subtotal * appliedDiscount;
+            const freeShippingThreshold = 250;
+            const shippingCost = (subtotal >= freeShippingThreshold || subtotal === 0) ? 0 : 25;
+            const finalTotal = Math.max(0, subtotal - discountAmount + shippingCost);
+
+            document.getElementById('cart-subtotal').innerText = `${subtotal.toFixed(2)} ₪`;
+            document.getElementById('cart-discount').innerText = `-${discountAmount.toFixed(2)} ₪`;
+            document.getElementById('cart-shipping-cost').innerText = shippingCost === 0 ? 'مجاني' : `${shippingCost.toFixed(2)} ₪`;
+            document.getElementById('cart-total').innerText = `${finalTotal.toFixed(2)} ₪`;
+
+            if (appliedDiscount > 0 && subtotal > 0) {
+                document.getElementById('discount-row').classList.remove('hidden');
+            } else {
+                document.getElementById('discount-row').classList.add('hidden');
+            }
+
+            // Progress bar
+            const progressPercent = Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100));
+            document.getElementById('shipping-progress-bar').style.width = `${progressPercent}%`;
+            document.getElementById('shipping-percent').innerText = `${progressPercent}%`;
+
+            if (subtotal >= freeShippingThreshold) {
+                document.getElementById('shipping-progress-text').innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-bold"><i class="fa-solid fa-circle-check"></i> تهانينا! حصلت على شحن مجاني</span>`;
+            } else {
+                const remaining = freeShippingThreshold - subtotal;
+                document.getElementById('shipping-progress-text').innerHTML = `أضف <b class="text-amber-600 dark:text-amber-400">${remaining.toFixed(0)} ₪</b> للحصول على شحن مجاني!`;
+            }
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promo-code-input').value.trim().toUpperCase();
+            if (input === 'VORTEX10') {
+                appliedDiscount = 0.10;
+                showToast('تم تطبيق خصم 10% بنجاح!', 'success');
+            } else {
+                showToast('كود الخصم غير صحيح أو منتهي الصلاحية', 'error');
+            }
+            updateCartUI();
+        }
+
+        // Toggle Drawer Visibility
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-drawer-overlay');
+            if (open) {
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                drawer.classList.remove('-translate-x-full');
+            } else {
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                drawer.classList.add('-translate-x-full');
+            }
+        }
+
+        function openQuickView(productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+
+            const container = document.getElementById('quick-view-content');
+
+            container.innerHTML = `
+                <div class="relative h-80 sm:h-96 rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                    <img src="${p.image}" class="w-full h-full object-cover object-top">
+                    <span class="absolute top-3 right-3 ${p.badgeColor} text-white text-xs font-black px-3 py-1 rounded-full shadow">
+                        ${p.badge}
+                    </span>
+                </div>
+
+                <div class="space-y-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-xs mb-2">
+                            <span class="text-sky-600 dark:text-sky-400 font-bold tracking-wider">${p.categoryLabel}</span>
+                            <button onclick="toggleModal('size-guide-modal')" class="text-amber-600 dark:text-amber-400 hover:underline font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-ruler"></i> دليل المقاسات
+                            </button>
+                        </div>
+
+                        <h2 class="text-2xl font-black text-slate-900 dark:text-white mb-2">${p.name}</h2>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed mb-4">${p.description}</p>
+
+                        <div class="flex items-baseline gap-3 mb-4">
+                            <span class="text-2xl font-black text-slate-900 dark:text-white font-mono">${p.price} ₪</span>
+                            <span class="text-slate-400 dark:text-slate-500 line-through text-sm font-mono">${p.originalPrice} ₪</span>
+                        </div>
+
+                        <!-- Available Colors Preview -->
+                        <div class="mb-4">
+                            <span class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">الألوان المتوفرة:</span>
+                            <div class="flex gap-2">
+                                ${p.colors.map(c => `<span class="w-5 h-5 rounded-full border border-slate-300 dark:border-slate-600 shadow-sm" style="background-color:${c}"></span>`).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Size Selector -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-2">اختر المقاس المطلوب:</label>
+                            <div class="flex flex-wrap gap-2" id="modal-size-selector">
+                                ${p.sizes.map((s, idx) => `
+                                    <button onclick="selectModalSize('${s}', this)" class="modal-size-btn px-3.5 py-2 rounded-xl text-xs font-bold font-mono border transition-all ${idx === 0 ? 'bg-sky-600 text-white border-sky-500 shadow-md shadow-sky-500/30' : 'bg-slate-100 dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-sky-400'}">
+                                        ${s}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="addToCart(${p.id}, window.modalSelectedSize || '${p.sizes[0]}'); toggleModal('quick-view-modal');" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-sky-500/20 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>إضافة المنتج إلى العربة</span>
+                    </button>
+                </div>
+            `;
+
+            window.modalSelectedSize = p.sizes[0];
+            toggleModal('quick-view-modal');
+        }
+
+        function selectModalSize(size, element) {
+            window.modalSelectedSize = size;
+            document.querySelectorAll('.modal-size-btn').forEach(btn => {
+                btn.className = 'modal-size-btn px-3.5 py-2 rounded-xl text-xs font-bold font-mono border transition-all bg-slate-100 dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-sky-400';
+            });
+            element.className = 'modal-size-btn px-3.5 py-2 rounded-xl text-xs font-bold font-mono border transition-all bg-sky-600 text-white border-sky-500 shadow-md shadow-sky-500/30';
+        }
+
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                showToast('عربة التسوق فارغة! أضف ملابس أولاً', 'error');
+                return;
+            }
+            toggleCartDrawer(false);
+            
+            // Populate Checkout Order Summary
+            const container = document.getElementById('checkout-items-summary');
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const discountAmount = subtotal * appliedDiscount;
+            const shippingCost = (subtotal >= 250) ? 0 : 25;
+            const finalTotal = Math.max(0, subtotal - discountAmount + shippingCost);
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex justify-between items-center text-xs text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800/60 pb-2">
+                    <div>
+                        <span class="font-bold text-slate-900 dark:text-white block">${item.name}</span>
+                        <span class="text-slate-500 text-[10px]">المقاس: ${item.selectedSize} | العدد: ${item.qty}</span>
+                    </div>
+                    <span class="font-mono font-bold text-sky-600 dark:text-sky-400">${item.price * item.qty} ₪</span>
+                </div>
+            `).join('');
+
+            document.getElementById('checkout-subtotal').innerText = `${subtotal.toFixed(2)} ₪`;
+            if (discountAmount > 0) {
+                document.getElementById('checkout-discount-row').classList.remove('hidden');
+                document.getElementById('checkout-discount').innerText = `-${discountAmount.toFixed(2)} ₪`;
+            } else {
+                document.getElementById('checkout-discount-row').classList.add('hidden');
+            }
+            document.getElementById('checkout-shipping').innerText = shippingCost === 0 ? 'مجاني' : `${shippingCost.toFixed(2)} ₪`;
+            document.getElementById('checkout-final-total').innerText = `${finalTotal.toFixed(2)} ₪`;
+            document.getElementById('pay-btn-text').innerText = `تأكيد ودفع ${finalTotal.toFixed(2)} ₪`;
+
+            toggleModal('checkout-modal');
+        }
+
+        // Live Formatting Credit Card Fields
+        function formatCardNumber(input) {
+            let val = input.value.replace(/\D/g, '');
+            val = val.substring(0, 16);
+            let formatted = val.match(/.{1,4}/g)?.join(' ') || '';
+            input.value = formatted;
+        }
+
+        function formatExpiry(input) {
+            let val = input.value.replace(/\D/g, '');
+            if (val.length >= 2) {
+                val = val.substring(0, 2) + '/' + val.substring(2, 4);
+            }
+            input.value = val;
+        }
+
+        function flipCard(flipped) {
+            const card = document.getElementById('visual-card');
+            if (flipped) card.classList.add('flipped');
+            else card.classList.remove('flipped');
+        }
+
+        function updateCardPreview() {
+            const number = document.getElementById('card-number').value || '•••• •••• •••• ••••';
+            const name = document.getElementById('card-name').value || 'YOUR NAME HERE';
+            const expiry = document.getElementById('card-expiry').value || 'MM/YY';
+            const cvv = document.getElementById('card-cvv').value || '•••';
+
+            document.getElementById('card-display-number').innerText = number;
+            document.getElementById('card-display-name').innerText = name.toUpperCase();
+            document.getElementById('card-display-expiry').innerText = expiry;
+            document.getElementById('card-display-cvv').innerText = cvv;
+
+            // Card type detector
+            const icon = document.getElementById('card-type-icon');
+            if (number.startsWith('5') || number.startsWith('2')) {
+                icon.innerText = 'MASTERCARD';
+            } else {
+                icon.innerText = 'VISA';
+            }
+        }
+
+        function processPayment(e) {
+            e.preventDefault();
+            const btn = document.getElementById('pay-submit-btn');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> جاري الاتصال بالبنك ومعالجة الدفع بالشيكل...`;
+
+            setTimeout(() => {
+                cart = [];
+                appliedDiscount = 0;
+                updateCartUI();
+                toggleModal('checkout-modal');
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span id="pay-btn-text">تأكيد ودفع المبلغ</span>`;
+                
+                showToast('🎉 تم تأكيد طلبك بنجاح! رقم الشحنة: #VTX-98214', 'success');
+            }, 2200);
+        }
+
+        // Filters Engine
+        function filterByCategory(cat) {
+            selectedCategory = cat;
+            initCategoryFilters();
+            renderProducts();
+        }
+
+        function filterBySize(size) {
+            selectedSize = size;
+            initSizePills();
+            renderProducts();
+        }
+
+        function filterByColor(color) {
+            selectedColor = color;
+            initColorFilters();
+            renderProducts();
+        }
+
+        function updatePriceSlider(val) {
+            maxPrice = parseInt(val);
+            document.getElementById('price-range-value').innerText = `${maxPrice} ₪`;
+            renderProducts();
+        }
+
+        function handleSearch() {
+            searchQuery = document.getElementById('search-input').value.trim();
+            renderProducts();
+        }
+
+        function applyFilters() {
+            renderProducts();
+        }
+
+        function resetFilters() {
+            selectedCategory = 'all';
+            selectedSize = 'all';
+            selectedColor = 'all';
+            maxPrice = 1000;
+            searchQuery = '';
+            document.getElementById('price-slider').value = 1000;
+            document.getElementById('price-range-value').innerText = `1000 ₪`;
+            document.getElementById('search-input').value = '';
+            initCategoryFilters();
+            initSizePills();
+            initColorFilters();
+            renderProducts();
+        }
+
+        // Modal Utility
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.toggle('hidden');
+            modal.classList.toggle('flex');
+        }
+
+        function toggleWishlist(productId) {
+            if (wishlist.includes(productId)) {
+                wishlist = wishlist.filter(id => id !== productId);
+                showToast('تمت إزالة المنتج من المفضلة', 'info');
+            } else {
+                wishlist.push(productId);
+                showToast('تمت إضافة المنتج إلى قائمة المفضلة ❤️', 'success');
+            }
+            document.getElementById('wishlist-count').innerText = wishlist.length;
+            renderProducts();
+        }
+
+        function showWishlistToast() {
+            showToast(`لديك ${wishlist.length} منتجات في قائمة المفضلة`, 'info');
+        }
+
+        // Custom Notification Toast System
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const bgClass = type === 'success' ? 'bg-emerald-600 text-white' : type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 dark:bg-slate-800 text-white dark:text-sky-400 border border-slate-700';
+            const iconClass = type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-triangle-exclamation' : 'fa-circle-info';
+
+            toast.className = `toast-animate px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs font-bold ${bgClass} pointer-events-auto`;
+            toast.innerHTML = `
+                <i class="fa-solid ${iconClass} text-base"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(20px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
